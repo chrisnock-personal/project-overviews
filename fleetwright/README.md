@@ -17,7 +17,7 @@ Source code: [github.com/chrisnock-personal/fleetwright](https://github.com/chri
 | | |
 |---|---|
 | **Two ways to reach a host** | An agent (a Python service that connects out, so the host needs no open port, and updates itself when told to), or agentless over SSH with a stored key. Both run the same update code |
-| **Ubuntu and Fedora** | apt and dnf, with security updates told apart from bug fixes and enhancements, Fedora's advisory severities, and Ubuntu's from Canonical's CVE data |
+| **Ubuntu and Fedora, and more** | apt and dnf, with security updates told apart from bug fixes and enhancements, Fedora's advisory severities, and Ubuntu's from Canonical's CVE data. Also tested in containers on Debian 12 and RHEL, Rocky and Alma 9 and 10. Snap refreshes can be held and brought into the same windows and policies |
 | **Fleet view** | Totals across the fleet, groups and tags, a filterable host list built for thousands of hosts, and each host's pending updates and history |
 | **Installs** | Pick updates by hand, by kind, or all; roll them out in batches with a canary host first; stop after a set number of failures; reboot never, if needed, or always |
 | **Auto-install policies** | Install chosen kinds of update (security above a severity, kernel, bug fixes, enhancements) on a daily, weekly or monthly window, each with its own on/off switch |
@@ -106,7 +106,7 @@ Agents also **update themselves**. When the server has a newer agent, each host 
 
 ![The Agents settings page: the agent version this server hands out, matched by every enrolled agent, an enrolment token that puts new hosts in the web group with the prod tag, and the form for creating another](images/13-agents.png)
 
-**Agentless** hosts need only SSH and passwordless `sudo` for `python3`. FleetWright connects with a stored key, sends its update script on standard input and streams the output back, running up to 50 hosts at once per worker. Hosts are added in bulk, one `name address[:port]` per line. Both kinds of host appear side by side everywhere else.
+**Agentless** hosts need only SSH and a one-time installer, run with `sudo`, that puts a root-owned copy of FleetWright's update script at `/opt/fleetwright-agentless/pkgops.py` and allows `sudo` for that one path, nothing else. FleetWright connects with a stored key, runs that script and streams the output back, running up to 50 hosts at once per worker. After upgrading FleetWright, the installer is run again on each host to refresh its copy. A host's SSH keys can be pinned on first contact or pasted from `ssh-keyscan` when it's added. Hosts are added in bulk, one `name address[:port]` per line. Both kinds of host appear side by side everywhere else.
 
 ## Secure by default
 
@@ -203,4 +203,4 @@ Unit tests cover the package-list parsing, update selection, schedules and batch
   - scans them with the real package managers and drives them with the command-line client
   - loads every page, and fails on any error in the logs
 
-It has already paid for itself: on its first run it found a startup race in which the web process and the worker could deadlock over the database schema, now fixed. A security review on 24 November 2026 found no Fleetwright problems beyond tidy-ups; its dependency, secret-scan and SQL findings are fixed, and encrypting the database volume at rest is open. What could come next is on the [backlog](https://github.com/chrisnock-personal/fleetwright/blob/main/BACKLOG.md).
+It has already paid for itself: on its first run it found a startup race in which the web process and the worker could deadlock over the database schema, now fixed. A security review on 24 November 2026 found no Fleetwright problems beyond tidy-ups; its dependency, secret-scan and SQL findings are fixed, and the README now explains how to put the database and certificate volumes on an encrypted disk; FleetWright encrypting the HTTPS private key itself is in review. What could come next is on the [backlog](https://github.com/chrisnock-personal/fleetwright/blob/main/BACKLOG.md).

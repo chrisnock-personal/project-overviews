@@ -21,7 +21,7 @@ A phone system with more than one PBX still has one front door: the carrier send
 | **The awkward cases** | CANCEL at every stage, ACK absorption, retransmissions, late answers, in-dialog requests, restarts with calls up |
 | **Tested** | 28 wire scenarios in two Record-Route modes, and real calls to FreePBX 17 / Asterisk 22 |
 
-Today CallStork is a Kamailio 6.1 reference configuration, a YAML contract and a test harness. The standalone program (Go, built on the `sipgo` library) comes next and has to pass the same tests.
+CallStork started as a Kamailio 6.1 reference configuration, a YAML contract and a test harness. The standalone program, in Go on the `sipgo` library, now runs the same wire scenarios and is being built out (Phase 1).
 
 ---
 
@@ -81,11 +81,10 @@ The reference is a single Kamailio configuration file plus two data files, the a
 
 ## Status
 
-Phase 0 of a planned product, built in November 2026: the design is settled and proven on the wire, but there is no standalone program yet.
+Phase 1 of a planned product, in progress: the standalone `callstork` program exists and runs the same wire scenarios as the Kamailio reference.
 
-- **Working:** the Kamailio reference (UDP, IPv4), the YAML contract, the harness with 28 scenarios passing in both Record-Route modes, and the real-PBX run above.
-- **Next:** the standalone Go program, with `check` and `test` commands that validate a config and run the scenarios against it, then a web page for the config. The plan is tracked as [issues](https://github.com/chrisnock-personal/callstork/issues).
-- **In review:** two gaps found while writing this page are fixed in a [pull request](https://github.com/chrisnock-personal/callstork/pull/15) awaiting review. A 200 that a PBX sends after CallStork has given up on its attempt was passed on to the caller; now CallStork answers it and hangs it up on the PBX, as the design asks. And the 503 now carries `Retry-After`. Three new scenarios bring the suite to 31, all passing in both modes. A [second pull request](https://github.com/chrisnock-personal/callstork/pull/16) adds the real-PBX run as a repeatable tool, with a guide to preparing FreePBX or Asterisk for it.
-- **Not yet:** TCP and TLS, registering to a carrier as a client, and a real carrier in front of it.
+- **Working:** the Kamailio reference and the harness; the `callstork` program with `check` (validates a config, with line and column for every problem), `test` (a dry run that explains which rule wins for a number, plus number tables and the wire scenarios) and `run` (the proxy). `run` has all four pool strategies, passive health checks, serial failover, Record-Route in both modes, UDP, TCP, TLS and IPv6, and registering to a carrier with digest auth, with the password read from the environment and never logged. A 200 that arrives after CallStork has given up on an attempt is answered and hung up on the PBX, and the real-PBX run is a repeatable tool.
+- **Next:** a web page for the config and live state, running on an always-on host, and a security review of how the SIP digest credentials are handled. The plan is tracked as [issues](https://github.com/chrisnock-personal/callstork/issues).
+- **Not yet:** a real carrier or SIP peer in front of it.
 
 Source and reference documentation: [github.com/chrisnock-personal/callstork](https://github.com/chrisnock-personal/callstork).
