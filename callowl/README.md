@@ -20,7 +20,7 @@ Each phone system keeps its own call log in its own format, usually behind its o
 | **Getting records in** | Push through an API, pull from another Open CDR source, or run your own Python script against anything else. Every record is validated first |
 | **Controlled access** | Admin and viewer roles, per-user limits by group or platform, personal API keys, two-factor login and account lockout |
 | **Audit log** | Every query, ingest and admin action: who, when, what and the result |
-| **Backup and recovery** | Scheduled dumps, continuous archiving for point-in-time recovery, and an optional off-site copy |
+| **Backup and recovery** | Scheduled dumps, continuous archiving for point-in-time recovery, and an optional encrypted off-site copy |
 | **Running it** | HTTPS by default, alert webhooks, a public status page, Prometheus metrics, config export and key rotation |
 | **Open API** | The standard's read API plus CallOwl's extensions, with interactive docs |
 

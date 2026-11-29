@@ -21,7 +21,7 @@ Source code: [github.com/chrisnock-personal/parley](https://github.com/chrisnock
 | **Conversation** | Live per-speaker transcripts and typed group chat, in one timeline, readable without joining; typed messages read aloud if you want them; kept as long as each group needs, searchable, with an AI summary of each shift |
 | **Recording** | SIP-REC (RFC 7866) to any compliance recorder, per person, with participant metadata; a REC tag wherever it applies |
 | **Admin console** | Live registrations and calls, remote mute, groups, people and their keys, conversation search and export, recording, retention and archive settings, health, audit log, database backups |
-| **Network** | Its own SIP core in TypeScript, media anchored for routed networks, WebRTC bridged to plain RTP, HTTPS and SIP digest authentication |
+| **Network** | Its own SIP core in TypeScript, media anchored for routed networks, WebRTC bridged to plain RTP, HTTPS and SIP digest authentication, and SIP over TLS with SRTP for desk phones |
 
 ---
 
@@ -107,7 +107,7 @@ Administrators run Parley from a separate console with a sidebar: **Live**, **Pe
 
 ![The console's Live page: 5 of 10 people online, Production in use with the Director talking, a direct call between the two cameras, one call being recorded](images/07-console-live.png)
 
-From Live, an editor or admin can open a group's people and **mute** anyone in it. The server stops forwarding their audio, so nobody hears them and nothing is transcribed, while they still hear the group and their card tells them they've been muted. The mute holds if they leave and rejoin, until someone unmutes them, and it's in the audit log. A group can also have **moderators**, chosen on the Groups page, who mute people from their own client; they can unmute only the people they muted, so a Director's mute stays until the Director lifts it. From Live, "mute everyone but…" silences a whole group except the named people, and one Undo puts everyone back as they were.
+From Live, an editor or admin can open a group's people and **mute** anyone in it. The server stops forwarding their audio, so nobody hears them and nothing is transcribed, while they still hear the group and their card tells them they've been muted. The mute holds if they leave and rejoin, until someone unmutes them, and it's in the audit log. A group can also have **moderators**, chosen on the Groups page, who mute people from their own client; any moderator of the group can lift a mute, the Director's included, but a moderator's Mute never replaces a mute someone else already set. From Live, "mute everyone but…" silences a whole group except the named people, and one Undo puts everyone back as they were.
 
 **People** is everyone with a login, in a list you can search, showing their groups, intercom keys, whether they're online and whether they're recorded. Pick someone to change their name or extension, whether they can log in and whether their calls are recorded, which groups they have and which people they can call with one press, or to reset their password.
 
@@ -143,4 +143,4 @@ Eight containers under Podman (or Docker) Compose on one Linux host: the SIP cor
 
 ## Status
 
-Parley is a working prototype in active development. Every feature shown here was exercised for this page with real calls: a browser client logged in as the Floor Manager, four scripted crew members speaking into the groups, and recordings going to a real SIP-REC recorder. Features are tested by hand and with scripted SIP calls as they are built. Every push runs a secret scan over the whole history, a dependency audit, a typecheck, and unit tests for the backend and the client. Saved presets and feed groups are in, and the database link and the internal APIs can already use TLS. Next on the list are encrypted SIP and recording traffic, and Stream Deck control.
+Parley is a working prototype in active development. Every feature shown here was exercised for this page with real calls: a browser client logged in as the Floor Manager, four scripted crew members speaking into the groups, and recordings going to a real SIP-REC recorder. Features are tested by hand and with scripted SIP calls as they are built. Every push runs a secret scan over the whole history, a dependency audit, a typecheck, and unit tests for the backend and the client. Saved presets and feed groups are in, and the database link and the internal APIs can already use TLS. Since then, desk phones can use SIP over TLS on port 5061 with mandatory SRTP, and a Stream Deck can join and leave groups, apply presets and talk through Bitfocus Companion, using a scoped token an admin issues. Neither has been tried yet with a real desk phone or Stream Deck.

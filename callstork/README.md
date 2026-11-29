@@ -84,7 +84,7 @@ The reference is a single Kamailio configuration file plus two data files, the a
 Phase 1 of a planned product, in progress: the standalone `callstork` program exists and runs the same wire scenarios as the Kamailio reference.
 
 - **Working:** the Kamailio reference and the harness; the `callstork` program with `check` (validates a config, with line and column for every problem), `test` (a dry run that explains which rule wins for a number, plus number tables and the wire scenarios) and `run` (the proxy). `run` has all four pool strategies, passive health checks, serial failover, Record-Route in both modes, UDP, TCP, TLS and IPv6, and registering to a carrier with digest auth, with the password read from the environment and never logged. A 200 that arrives after CallStork has given up on an attempt is answered and hung up on the PBX, and the real-PBX run is a repeatable tool.
-- **Next:** a web page for the config and live state, running on an always-on host, and a security review of how the SIP digest credentials are handled. The plan is tracked as [issues](https://github.com/chrisnock-personal/callstork/issues).
+- **Next:** a web page for the config and live state, and running on an always-on host. A review confirmed the SIP digest password is never stored or logged. The plan is tracked as [issues](https://github.com/chrisnock-personal/callstork/issues).
 - **Not yet:** a real carrier or SIP peer in front of it.
 
 Source and reference documentation: [github.com/chrisnock-personal/callstork](https://github.com/chrisnock-personal/callstork).

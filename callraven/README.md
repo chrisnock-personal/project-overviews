@@ -154,7 +154,7 @@ The same web UI works on a phone. Below tablet width it becomes one column: regi
 
 ## How it runs
 
-One container (Docker or Podman), host networking, and a web UI on port 3000. Everything it needs is inside: the SIP stack, packet capture without tcpdump, the speech recognition, the synthesised voice. A REST API and WebSockets cover everything the UI does, documented in an OpenAPI 3.1 spec, behind one API key.
+One container (Docker or Podman), host networking, running as an ordinary user rather than root, and a web UI on port 3000. Everything it needs is inside: the SIP stack, packet capture without tcpdump, the speech recognition, the synthesised voice. A REST API and WebSockets cover everything the UI does, documented in an OpenAPI 3.1 spec, behind one API key.
 
 ---
 
