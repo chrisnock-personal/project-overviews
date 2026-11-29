@@ -17,7 +17,7 @@ Source code: [github.com/chrisnock-personal/fleetwright](https://github.com/chri
 | | |
 |---|---|
 | **Two ways to reach a host** | An agent (a Python service that connects out, so the host needs no open port, and updates itself when told to), or agentless over SSH with a stored key. Both run the same update code |
-| **Ubuntu and Fedora** | apt and dnf, with security updates told apart from bug fixes and enhancements, and Fedora's advisory severities |
+| **Ubuntu and Fedora** | apt and dnf, with security updates told apart from bug fixes and enhancements, Fedora's advisory severities, and Ubuntu's from Canonical's CVE data |
 | **Fleet view** | Totals across the fleet, groups and tags, a filterable host list built for thousands of hosts, and each host's pending updates and history |
 | **Installs** | Pick updates by hand, by kind, or all; roll them out in batches with a canary host first; stop after a set number of failures; reboot never, if needed, or always |
 | **Auto-install policies** | Install chosen kinds of update (security above a severity, kernel, bug fixes, enhancements) on a daily, weekly or monthly window, each with its own on/off switch |
@@ -138,7 +138,9 @@ Starting a run returns its number at once, and a stream of server-sent events fo
 
 ![The API reference FleetWright serves, open at the runs section: start a run, list runs, a run with its batches, one host's task, pause, resume, abort, retry, and following a run as server-sent events](images/18-api-docs.png)
 
-For the terminal there's **`fw`**, a command-line client over the same API, with the same limits as its token. It knows hosts, groups and keys by name, and asks before changing hosts unless told `--yes`. `--dry-run` shows what a run would install without starting it, and `--wait` blocks until the run ends and fails if any host did, which suits a CI pipeline. Every command can answer in JSON, and the exit codes say whether it worked, wasn't allowed or found nothing, so scripts and AI agents can rely on them. `fw login` shows the server's certificate fingerprint to compare with the HTTPS settings page. From then on it accepts only that certificate, and checks it before sending the token. In the test run, installing security updates on one group, then a scan that included a host that couldn't be reached:
+For the terminal there's **`fw`**, a command-line client over the same API (packaged for PyPI along with the agent, not yet published), with the same limits as its token. It knows hosts, groups and keys by name, and asks before changing hosts unless told `--yes`. `--dry-run` shows what a run would install without starting it, and `--wait` blocks until the run ends and fails if any host did, which suits a CI pipeline. Every command can answer in JSON, and the exit codes say whether it worked, wasn't allowed or found nothing, so scripts and AI agents can rely on them. `fw login` shows the server's certificate fingerprint to compare with the HTTPS settings page. From then on it accepts only that certificate, and checks it before sending the token. In the test run, installing security updates on one group, then a scan that included a host that couldn't be reached:
+
+`fw mcp` turns the same client into an MCP server for AI assistants: typed tools bound to the token's role, with a dry run before any run can start.
 
 ```
 $ fw run apply --group load-dublin --kinds security --yes --wait
@@ -170,7 +172,7 @@ On first start, before any accounts exist, FleetWright asks for the setup code f
 
 ## How it runs
 
-Three containers with Docker Compose or Podman: PostgreSQL, the web app (dashboard and agent gateway, in Python with FastAPI) and one or more workers. Postgres is also the job queue, so more workers can be added without any other moving parts. The agent needs `python3` and `python3-websockets`, both packaged on Ubuntu and Fedora.
+Three containers with Docker Compose or Podman: PostgreSQL (or a remote one, over TLS with certificate checks if you set it), the web app (dashboard and agent gateway, in Python with FastAPI) and one or more workers. Postgres is also the job queue, so more workers can be added without any other moving parts. The agent needs `python3` and `python3-websockets`, both packaged on Ubuntu and Fedora.
 
 ## Status
 

@@ -1,6 +1,6 @@
 # Playhall
 
-**Game rooms for friends: a host opens a room, some people play, and everyone else pulls up a chair and watches.** It runs in the browser, with twenty-five games, from chess and Hearts to a WW2 hidden-role game, a camera table for any real board game, voice and video, a chat for the players and a separate one for the people watching, and leaderboards that keep score over weeks and months.
+**Game rooms for friends: a host opens a room, some people play, and everyone else pulls up a chair and watches.** It runs in the browser, with thirty games, from chess and Hearts to a WW2 hidden-role game, a camera table for any real board game, voice and video, a chat for the players and a separate one for the people watching, and leaderboards that keep score over weeks and months.
 
 Most online games give you a match against a stranger. Playhall is closer to a games night: a room that stays open, people drifting in, a queue for the next game, and a running argument in the corner about who should have played d4. The host decides who plays, who waits and what the people watching may say, and the scores carry on from one evening to the next.
 
@@ -15,8 +15,8 @@ Most online games give you a match against a stranger. Playhall is closer to a g
 | | |
 |---|---|
 | **Rooms with roles** | A host, players in seats, and everyone else watching; a queue for seats; who plays the next game |
-| **Twenty-five games, and any board game** | Board games, card games with play chips, word and deduction games and a hidden-role game, for one to eleven players, all drawn from one set of boards, pieces, cards, chips and dice. The camera table plays any real board game over a camera |
-| **Computer players** | Bots for every game but the camera table, so two people can fill a five-seat Ship2Shore table or one can practise Four in a Row; AI players in Ship2Shore, Hold'em and Manor Mystery, run by a language model on the admin's own server; they play from their own seat's view and never count for the leaderboards |
+| **Thirty games, and any board game** | Board games, card games with play chips, word and deduction games and a hidden-role game, for one to eleven players, all drawn from one set of boards, pieces, cards, chips and dice. The camera table plays any real board game over a camera |
+| **Computer players** | Bots for every game but the camera table, so two people can fill a five-seat Ship2Shore table or one can practise Four in a Row; AI players in Ship2Shore, Hold'em, Manor Mystery, Clue Words, What Am I? and Fill the Blank, run by a language model on the admin's own server; they play from their own seat's view and never count for the leaderboards |
 | **Two conversations** | The table, which everyone reads, and the gallery, the watchers' own chat that players can't read during a game |
 | **A room that gets out of the way** | Every panel around the board expands, shrinks or hides; three layouts; works on a phone |
 | **The host's rules** | Who may sit down, what happens after each game, a move timer, an optional delay for watchers, who may write where, private rooms with a password, removing people |
@@ -152,6 +152,10 @@ The chart is a diamond of hexagonal sea areas, from the start at the bottom to t
 
 *Sam against Ada (bot). After four questions each, Sam is down to Abe, Oz and Vic; Ada has two faces left.*
 
+Three party games are our own. **Clue Words** is a team word game for four on a 5×5 board: one clue-giver on each side sees which words are theirs and gives one-word clues, and their partner guesses. The host can add their own words, or switch on picture cards, where every card is a drawing and the word is hidden. In **What Am I?** (3-8 players) everyone can see your word but you, and you ask yes/no questions until you can guess it; the decks are family words, with an opt-in grown-up deck (work, bills, commuting) and room for the host's own. **Fill the Blank** (3-8) has a judge read a question while everyone else plays an answer card face down; the judge picks the funniest, without knowing whose it was.
+
+**Bounty Board** is chess with a Wild West shop (prototype art): each turn pays a little, captures pay by the piece taken, and dollars buy gadgets such as spurs, a lasso or an armoured vest, up to two per piece. Protect the Mayor; checkmate wins as in chess. **Pong** is the first real-time game: the server moves the ball ten times a second and players just hold up or down, so the people watching see the same rally live or on the room's delay.
+
 Moves are animated so you can follow what happened: dice tumble, Snakes and Ladders tokens walk and climb or slide, Ludo tokens step and captured ones go home, checkers hop, Four in a Row discs bounce, Sea Battle missiles arc in and land with a flash or a splash, cards are dealt from a deck that riffles, chips slide to the pot and on to the winner, and Ship2Shore's orders fly in when they're passed to you. Each comes with a short **table sound** (dice, cards, chips, moves, shots, your turn, the move timer running low, the end of a game), made in the browser rather than played from files. They're kept quiet under voice chat and quieter still while someone is talking. A speaker button in the room mutes them or sets the volume, and they're off for people watching unless they turn them on.
 
 Every game can be replayed move by move once it's over, with cards kept hidden that weren't shown at the time, and the players can ask for a rematch that starts when they all agree.
@@ -186,7 +190,7 @@ New to a game? **Learn by playing** (under each game's How to play in the lobby)
 
 ![A practice game of Four in a Row against Ada (gentle bot), with the coach in the corner: your turn, tap a column to drop your disc, and rule 1 of 9](images/47-learn.png)
 
-**AI players** go a step further, in Ship2Shore, Texas Hold'em and Manor Mystery. If the platform's admin points Playhall at a language model on their own server (it was built against a small model, Llama 3.1 8B, on the same machine), the host can add an AI player as well as a bot. It makes the social moves itself (who to trust with the bridge, how to vote, who gets inspected or thrown to the sharks) and talks at the table, bluffing when that helps its side, while the computer player's rules make the moves that are pure arithmetic. If the model is slow or answers something that can't be played, the rules play that move instead, so a game never waits. Nothing is sent anywhere except the admin's own server. At Hold'em the model is told its cards, the board and roughly its chance of winning, then makes every bet and needles the table; in Manor Mystery it chooses what to suggest, which card to show when asked, and when to accuse, but only once it's certain.
+**AI players** go a step further, in Ship2Shore, Texas Hold'em, Manor Mystery and the three party games (Clue Words, What Am I? and Fill the Blank). If the platform's admin points Playhall at a language model on their own server (it was built against a small model, Llama 3.1 8B, on the same machine), the host can add an AI player as well as a bot. It makes the social moves itself (who to trust with the bridge, how to vote, who gets inspected or thrown to the sharks) and talks at the table, bluffing when that helps its side, while the computer player's rules make the moves that are pure arithmetic. If the model is slow or answers something that can't be played, the rules play that move instead, so a game never waits. Nothing is sent anywhere except the admin's own server. At Hold'em the model is told its cards, the board and roughly its chance of winning, then makes every bet and needles the table; in Manor Mystery it chooses what to suggest, which card to show when asked, and when to accuse, but only once it's certain.
 
 Ask a bot or an AI player in the table chat what orders it had on the bridge ("Ada, what did you have?", or "helmsman, what were the orders?") and it answers, as a person would, truthfully or not: a bot on the spies' side that passed over a Navy order claims it never had one, and an AI player decides for itself whether to bluff.
 
@@ -273,8 +277,8 @@ Playhall is planned in five phases. Two are done, three are still to come, and a
 
 - **Phase 1: the games.** Nine games on one shared kit of boards, pieces, cards, chips and dice: chess, checkers, Four in a Row, Snakes and Ladders, Ludo, Sea Battle, Blackjack, Colour Clash and Texas Hold'em.
 - **Phase 2: voice and video, and any board game.** Voice, video and transcripts in every room, split between the players and the people watching the same way as the chat, and the camera table for real board games.
-- **New games since then:** Letterworks, Realm Duel, Manor Mystery, Ship2Shore, Who Dat?, Hearts, Poophead, Spades, Thirty-One, Gin Rummy, Bingo, Chinese checkers, Roulette, Craps, Bridge and Realm Battle.
-- **Since then, for every game:** animations and table sounds; computer players for every game, and AI players for Ship2Shore, Hold'em and Manor Mystery; bigger tables (Hold'em for up to eight, Blackjack for up to seven); a room layout that gives the board more space during a game; and the leaderboard podium.
+- **New games since then:** Letterworks, Realm Duel, Manor Mystery, Ship2Shore, Who Dat?, Hearts, Poophead, Spades, Thirty-One, Gin Rummy, Bingo, Chinese checkers, Roulette, Craps, Bridge, Realm Battle, the party games Clue Words, What Am I? and Fill the Blank, Bounty Board, and Pong, the first real-time game.
+- **Since then, for every game:** animations and table sounds; computer players for every game (gentle, fair and strong in the strategic games and Pong), and AI players for Ship2Shore, Hold'em, Manor Mystery and the three party games; bigger tables (Hold'em for up to eight, Blackjack for up to seven); a room layout that gives the board more space during a game; and the leaderboard podium.
 
 ### Still to do
 
@@ -287,8 +291,6 @@ The three remaining phases, in order:
 Alongside them, in no fixed order:
 
 - **New kinds of game**
-  - **Real-time games:** fast games like Pong that the server runs moment by moment, rather than turn by turn.
-  - **Party games of our own:** a team word-association game, a fill-in-the-blank game with a family deck, and What Am I?, where everyone can see your word but you.
   - **Landgrab:** a property-trading board game with our own board and places.
   - **Our own family and hidden-role games,** beyond takes on known ones.
   - **Realm Duel in full:** the 30-creature pool, a draft mode where players take turns picking creatures from a shared pool, and abilities that help a team mate in Realm Battle.

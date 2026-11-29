@@ -137,7 +137,7 @@ Media goes through rtpengine, so calls work across routed networks and subnets w
 
 ## How it runs
 
-Eight containers under Podman (or Docker) Compose on one Linux host: the SIP core, rtpengine, FreeSWITCH, the transcriber, the API with PostgreSQL, nginx serving the console and the client over HTTP and HTTPS, and a small log reader for the Health page. Transcription uses a whisper.cpp server and shift summaries an Ollama model, both of which can be shared with other services on the same machine.
+Eight containers under Podman (or Docker) Compose on one Linux host: the SIP core, rtpengine, FreeSWITCH, the transcriber, the API with PostgreSQL (a remote database can be reached over TLS, and its certificate is checked), nginx serving the console and the client over HTTP and HTTPS, and a small log reader for the Health page. Transcription uses a whisper.cpp server and shift summaries an Ollama model, both of which can be shared with other services on the same machine.
 
 ---
 
