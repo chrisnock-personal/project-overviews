@@ -27,7 +27,7 @@ Most online games give you a match against a stranger. Playhall is closer to a g
 
 ## Rooms, players and people watching
 
-Anyone with an account can open a room, pick the game and a time control, and decide whether it shows in the lobby or only to people with the invite link. The lobby shows each room's game, who's playing, how many are watching, and whether there's a free seat.
+Anyone with an account can open a room, pick the game from a searchable list (type part of a name, or filter by how many are playing), choose a time control, and decide whether it shows in the lobby or only to people with the invite link. The lobby shows each room's game, who's playing, how many are watching, and whether there's a free seat.
 
 ![The lobby: rooms in play and rooms waiting for players, each with its game, host and seats, and the form for a new room listing every game](images/02-lobby.png)
 
