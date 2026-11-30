@@ -14,7 +14,7 @@ CallRaven is for the people who build, run and change phone systems: PBXs, SIP t
 
 | | |
 |---|---|
-| **Softphone** | SIP over UDP, TCP, TLS and WebSocket; IPv4 and IPv6; Opus, G.722, G.711; SRTP; hold, call waiting, transfers, 3-way conference; DTMF both ways |
+| **Softphone** | SIP over UDP, TCP, TLS and WebSocket; IPv4 and IPv6; Opus, G.722, G.711, and AMR or G.729 on receive if enabled; SRTP; optional H.264 video; STIR/SHAKEN caller-identity checks; hold, call waiting, transfers, 3-way conference; DTMF both ways |
 | **Every call recorded and measured** | A packet capture of every SIP message and all the audio, a SIP ladder diagram, live MOS, loss, jitter and round-trip time, call-quality trends over weeks |
 | **Every word transcribed** | Live and post-call transcription on the box (Whisper), split by who was speaking; recordings kept locally or sent to a SIP-REC recorder |
 | **Automated testing** | Test plans, IVR mapping with change detection, voicebot tests with a scripted or AI caller, load testing, sign-off reports |
@@ -111,7 +111,7 @@ It also tests what real callers do to a bot: it times every answer, talks over t
 
 *The same bot on four lines. It failed on the clean line too (it gave out the balance before asking for the account number), so the comparison says to look at the bot first. With café noise it behaved better but slowed down: every answer took over 5 seconds.*
 
-CallRaven can also **be** the voicebot: give it a role and it answers calls and holds the conversation, which makes a second CallRaven a target your tests can really talk to.
+CallRaven can also **be** the voicebot: give it a role and it answers calls and holds the conversation, which makes a second CallRaven a target your tests can really talk to. It can call out to your own HTTP services mid-conversation, to look up an account or book a slot, the way a production bot would.
 
 ### Load runs
 
@@ -154,10 +154,10 @@ The same web UI works on a phone. Below tablet width it becomes one column: regi
 
 ## How it runs
 
-One container (Docker or Podman), host networking, running as an ordinary user rather than root, and a web UI on port 3000. Everything it needs is inside: the SIP stack, packet capture without tcpdump, the speech recognition, the synthesised voice. A REST API and WebSockets cover everything the UI does, documented in an OpenAPI 3.1 spec, behind one API key.
+One container (Docker or Podman), host networking, running as an ordinary user rather than root, and a web UI on port 3000, served over HTTPS by default with its own certificate or one you upload. Stored SIP and API credentials are encrypted at rest, and captures and recordings can be too. Everything it needs is inside: the SIP stack, packet capture without tcpdump, the speech recognition, the synthesised voice. A REST API and WebSockets cover everything the UI does, documented in an OpenAPI 3.1 spec, behind one API key.
 
 ---
 
 ## Status
 
-CallRaven is under active development. Its own CI places real calls through Asterisk on every change: calls and transfers, codecs, SRTP, IPv6, PRACK, T.38, test plans, IVR maps, voicebot tests and load runs among them.
+CallRaven is under active development. Its own CI places real calls through Asterisk on every change: calls and transfers, codecs, SRTP, IPv6, PRACK, T.38, H.264 video, test plans, IVR maps, voicebot tests and load runs among them. Video calls send a prepared clip and record what comes back; seeing the far end's picture during a call is next.
