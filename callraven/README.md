@@ -37,6 +37,18 @@ What a desk phone can't do is present any caller ID you like, add your own SIP h
 
 It also gets the awkward corners of SIP right, the ones that interop testing finds first: reliable provisional responses (PRACK), session timers, mid-call re-INVITEs that change codecs or renumber payload types, SRTP re-keys, T.38 fax switch-overs, STUN for media behind NAT.
 
+### Video calls
+
+Video is optional and off until you turn it on. Upload any clip and CallRaven transcodes it once to H.264 (Constrained Baseline, 640x480 at 25 fps), the profile desk phones and PBXs expect. A call can then send that clip while it records whatever comes back. The Video Files list shows each clip's H.264 profile, size, frame rate and frame count, so you know exactly what you are offering.
+
+During a call, the Video panel shows both directions: the clip going out, and a still of the far end's picture about once a second. If the incoming video stops, "No frames for N s" appears within about three seconds, and it clears as soon as frames return. A far end that hasn't sent a keyframe yet shows as waiting, not as frozen, so "the picture's frozen" stops being a guess. The stills are made from the newest keyframe on the box, never saved, and capped so a load test of many video calls can't swamp the machine.
+
+![A two-way video call: the far end's picture updating as still 28, and the outgoing test clip below it](images/13-video-call.png)
+
+*CallRaven calling another CallRaven through Asterisk, each sending a test pattern. The incoming still is a live picture from the far end, refreshed about once a second.*
+
+<img src="images/14-video-files.png" width="300" alt="The Video Files list: a clip transcoded to H.264 profile 42c01e, 640x480 at 25 fps, 2,250 frames">
+
 ---
 
 ## See exactly what happened
@@ -160,4 +172,4 @@ One container (Docker or Podman), host networking, running as an ordinary user r
 
 ## Status
 
-CallRaven is under active development. Its own CI places real calls through Asterisk on every change: calls and transfers, codecs, SRTP, IPv6, PRACK, T.38, H.264 video, test plans, IVR maps, voicebot tests and load runs among them. Video calls send a prepared clip and record what comes back; seeing the far end's picture during a call is next.
+CallRaven is under active development. Its own CI places real calls through Asterisk on every change: calls and transfers, codecs, SRTP, IPv6, PRACK, T.38, H.264 video, test plans, IVR maps, voicebot tests and load runs among them. Video calls send a prepared clip, record what comes back, and show the far end's picture during the call; smooth live playback in the browser could come later.
