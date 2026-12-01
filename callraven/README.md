@@ -47,6 +47,12 @@ During a call, the Video panel shows both directions: the clip going out, and a 
 
 *CallRaven calling another CallRaven through Asterisk, each sending a test pattern. The incoming still is a live picture from the far end, refreshed about once a second.*
 
+Video calls are measured like audio ones. Under the audio figures, the call card shows the video coming in: frame rate, bitrate, packet loss, jitter, picture size, how often keyframes arrive, pictures dropped, and freezes (how many, and for how long). Below that are the frame rate and bitrate going out. Freezes are counted even with the stills turned off. The same figures are saved with the call in the history and the CSV export. There's no standard MOS score for video, so CallRaven shows the measured figures rather than make one up.
+
+<img src="images/15-video-quality.png" width="440" alt="The call card during a video call: audio MOS 4.35 both ways, and a Video block with 25 fps and 487 kbps received, 0% loss, 0 ms jitter, 640x480, a keyframe every second, no freezes or dropped pictures, and 25 fps and 487 kbps sent">
+
+*The same call's figures: the audio (Opus, MOS 4.35 both ways) and, below it, the video, at 25 fps and 487 kbps each way with no loss or freezes.*
+
 <img src="images/14-video-files.png" width="300" alt="The Video Files list: a clip transcoded to H.264 profile 42c01e, 640x480 at 25 fps, 2,250 frames">
 
 ---
@@ -57,7 +63,7 @@ Every call keeps a packet capture with every SIP message and all of its RTP and 
 
 ![The SIP ladder of a call: INVITE, the 401 challenge, the answer, RTP both ways, with each message's SDP](images/03-sip-ladder.png)
 
-While a call is up, CallRaven shows its codec, packets, loss, jitter and round-trip time, and an estimated MOS (ITU-T E-model) for what you hear and what the far end hears. Every call's figures go into the history, and **Trends** looks across weeks of calls for routes and trunks that are getting worse: "jitter on calls to 2000 via trunk-b has risen from 3 ms to 16 ms since Wednesday".
+While a call is up, CallRaven shows its codec, packets, loss, jitter and round-trip time, and an estimated MOS (ITU-T E-model) for what you hear and what the far end hears. Video calls add their own frame rate, bitrate, loss, jitter and freezes. Every call's figures go into the history, and **Trends** looks across weeks of calls for routes and trunks that are getting worse: "jitter on calls to 2000 via trunk-b has risen from 3 ms to 16 ms since Wednesday".
 
 ![Call trends over 14 days: one route flagged, and each route's MOS, jitter, loss and failures](images/04-trends.png)
 
