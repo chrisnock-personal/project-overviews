@@ -24,6 +24,7 @@ It started as a simple test harness for my own tools: a few IVRs for CallRaven's
 | **SIPREC from the PBX** | Every call recorded over SIPREC if a scenario asks, with agents added to the session as they join, and six numbers that each get one thing wrong in the session or its metadata, for testing a SIPREC recorder |
 | **CDR dialects** | The same calls in three invented vendor formats, each with an answer key, for testing tools that map vendor data |
 | **Twins and bad networks** | An IVR cloned from a CallRaven map, and a second instance with loss and jitter applied |
+| **Checks for test runs and itself** | `roost verify` checks every call a test run made, including what reached CallOwl; `roost selftest` checks the fixture before a suite relies on it |
 
 ---
 
@@ -54,6 +55,8 @@ Each call in the log is set against its prediction. Expected is drawn as a dashe
 The full set of reference calls (every fault number, every IVR path, every queue, the endpoints and a number that doesn't exist) runs with one command, `checkcdr`. On 8 November all 47 matched, row for row. With the newer contact-centre, per-party and SIPREC numbers added, the set is 61 calls, and on 15 November all 61 matched, with every call also recorded over SIPREC.
 
 ![The call log after the 8 November run: every call set against its prediction](images/10-calls.png)
+
+**Checking a test run, not just the reference set.** When another tool's test suite has just made its calls, `roost verify --since <time>` takes every call placed after that moment, works out which number and key path each one was, and checks it against its prediction in the same way. Each call comes back `ok`, `diff` with every difference named, `unexpected` for a number the scenario doesn't have, or `skipped` with the reason, and the command fails if any call differs, so it can end a CI job. It only reads: it places no calls and changes nothing. The same report is in the API, for a test suite to fetch.
 
 ---
 
@@ -142,7 +145,7 @@ A scenario can also record every answered call over SIPREC, not just these six. 
 
 ## Call records for CallOwl, in Open CDR
 
-Every finished call becomes Open CDR records, one per channel, using the same Asterisk mapping CallNest uses for recordings, so a recording and its call record share an ID. Queues, agents, transfers and IVR paths are in the record; so is the SIP Call-ID. Records go to CallOwl as calls finish, and wait and retry while it's down.
+Every finished call becomes Open CDR records, one per channel, using the same Asterisk mapping CallNest uses for recordings, so a recording and its call record share an ID. Queues, agents, transfers and IVR paths are in the record; so is the SIP Call-ID. Records go to CallOwl as calls finish, and wait and retry while it's down. `roost verify` can also read each record back from CallOwl and compare it with what was sent, so a record that never arrived, was rejected or was changed on the way is named, rather than counted as delivered because it left CallRoost.
 
 ![The Open CDR records and whether CallOwl has them](images/08-open-cdr.png)
 
@@ -171,6 +174,12 @@ CallRaven's own CI IVRs are a scenario as well, built from Asterisk's stock voic
 ## A bad network on demand
 
 A second CallRoost, in its own network namespace, applies loss, delay and jitter to everything it sends, and says what it applied, so a caller's quality figures can be checked against it. Configured for 80 ms ± 20 ms and 5% loss, it measured 82.8 ms and 5.0% from outside, while the normal instance stayed under 1 ms with no loss.
+
+---
+
+## A fixture that checks itself
+
+Before a test suite relies on CallRoost, `roost selftest` answers "is this fixture healthy?" in one command. It checks that every scenario loads and every IVR renders, that the ports, certificate and API key are in place, and that the IVR maps and expected call outcomes still match the answers pinned in the repository, naming any change with a diff. Then it places live calls: the standard set, the acme IVR's calls, and the recording and SIPREC fault numbers. Anything it can't check, such as SIPREC with no recorder configured, is reported as skipped with the reason, never as a pass. A quick profile leaves out the two slowest calls; the full one places every call. With `--fresh`, old call data is moved aside into a dated backup first, keeping passwords, the API key and the certificate. The report also comes as JSON for an unattended weekly run.
 
 ---
 

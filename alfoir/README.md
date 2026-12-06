@@ -73,7 +73,7 @@ Targets are what the checks run against: a server, a website, an API, a device, 
 
 ## Run it when it should run
 
-An automation joins a script or flow to a target or a whole group of targets and says when to run it: by hand, on a cron schedule, from an inbound webhook (a CI pipeline, another system), or when an SNMP trap arrives. Targets in a group run in parallel up to a limit you set, and a run can have a time limit of its own.
+An automation joins a script or flow to a target or a whole group of targets and says when to run it: by hand, on a cron schedule, from an inbound webhook (a CI pipeline, another system), or when an SNMP trap arrives. A webhook caller can send an idempotency key, so a retried request returns the first run's answer instead of starting a second one. Targets in a group run in parallel up to a limit you set, and a run can have a time limit of its own.
 
 ![An automation's schedule, with its time zone and next runs](images/06-schedule.png)
 
@@ -147,7 +147,9 @@ Alert rules decide when to tell someone: a run fails, times out or errors; it fa
 
 *The demo's rules: certificates under 30 days, any public site slower than 1 s (it fired once, when Cloudflare took 1,122 ms), the laptop's host checks failing three times in a row, the badssl.com checks failing, and the backup job's heartbeat being missed.*
 
-An alert can also **fix the problem**. A threshold rule on one target can start a remediation automation when it trips: clear a full spool, restart a stuck service, rotate a log. The fix runs every time the condition is met, independent of the notification cooldown, so a recently sent alert never holds a fix back. Only automations marked as remediation-eligible, on the rule's own target, can be used.
+An alert can also **fix the problem**. A threshold rule on one target can start a remediation automation when it trips: clear a full spool, restart a stuck service, rotate a log. Only automations marked as remediation-eligible, on the rule's own target, can be used, and the notification cooldown never holds a fix back.
+
+Each problem being fixed is tracked as an **incident**, one per target and rule, with a timeline of everything that happened: the alerts, each fix and its result, and the checks after it. A fix isn't assumed to have worked. After a grace period (90 s by default) Alfoir runs a verification check, the alerting check itself unless the rule names another, and closes the incident as recovered only if it passes. If it fails, the fix is tried again after a backoff, up to the rule's maximum number of attempts, and then the incident is escalated, with an escalation alert sent through the outbound webhooks straight away, whatever the cooldown. A rule can instead leave it unresolved without paging anyone. Alerts that repeat while a fix is running, being verified or already escalated are added to the incident's timeline, but never start a second fix. The Dashboard lists recent incidents with their timelines, and so does the API.
 
 ![A spool emptied by its own alert rule, over and over](images/16-remediation.png)
 
@@ -175,7 +177,7 @@ The optional public **status page** shows the state of services, each a group of
 
 ## AI, on your terms
 
-AI is optional, and works with Claude or a model you run yourself (Ollama and the like), so results never have to leave your network. It explains a failed step from its output and telemetry, explains a passing one, looks across an automation's recent failures for a pattern, drafts or edits scripts, suggests checks for a host from what it runs, summarises telemetry and logs, writes incident summaries for alerts, and answers questions about Alfoir from its own guide. Answers are short: a verdict and a few bullets.
+AI is optional, and works with Claude or a model you run yourself (Ollama and the like), so results never have to leave your network. A model server on the local network has to be protected by a token, or Alfoir refuses to use it, so the AI can't be borrowed by anyone else on the LAN. It explains a failed step from its output and telemetry, explains a passing one, looks across an automation's recent failures for a pattern, drafts or edits scripts, suggests checks for a host from what it runs, summarises telemetry and logs, writes incident summaries for alerts, and answers questions about Alfoir from its own guide. Answers are short: a verdict and a few bullets.
 
 ![A failure explained by a local model](images/20-ai-explain.png)
 
@@ -198,7 +200,7 @@ With [CallRaven](../callraven/README.md), a containerised SIP test phone, Alfoir
 ## Run it like a product
 
 - **Users and roles:** viewer, editor and admin; user groups that limit which targets their members see; email two-factor codes; single sign-on with Microsoft Entra ID; LDAP and Active Directory.
-- **Secure by default:** HTTPS from the first start (self-signed until you add a certificate), credentials encrypted at rest, rate limits on login and other public endpoints, revocable sessions, and an audit log of every change.
+- **Secure by default:** no default passwords or secrets (it won't start without real ones, and the first admin must choose a new password at first sign-in); HTTPS from the first start (self-signed until you add a certificate); credentials and scheduled backups encrypted at rest; TLS to PostgreSQL checked; rate limits on login and other public endpoints, revocable sessions, and an audit log of every change.
 - **Housekeeping:** retention for runs, screenshots, attachments and logs; backups and restores, scheduled or by hand; database maintenance (VACUUM and ANALYZE, table sizes, purging old runs); import and export of scripts, flows and automations between instances.
 - **Organising:** tags across scripts, flows and automations; maintenance windows for targets being worked on; silent mode for an automation that should run without alerting.
 - **Help built in:** the User Guide and Admin Guide are part of the app, with **Ask the Guide** to answer a question from them.
@@ -226,4 +228,4 @@ One container with PostgreSQL, the Node.js backend and the web UI behind nginx, 
 
 ## Status
 
-Alfoir is under active development. A unit-test suite runs with every change, regression tests run catalog checks against real containers, and the catalog's scripts are checked against real systems before they ship. Everything in this overview was captured from one running instance on a home PC, checking public websites, badssl.com's deliberately broken sites and its own host from the PC and a laptop over a day, except where a caption says a demo instance: Telemetry, Statistics, the status page, the per-region chart and the test call's attachments, from one with weeks of history.
+Alfoir is under active development. Recovery incidents are new (December 2026): a verification check or retry that is waiting when the server restarts is not yet picked up again afterwards. A unit-test suite runs with every change, regression tests run catalog checks against real containers, and the catalog's scripts are checked against real systems before they ship. Everything in this overview was captured from one running instance on a home PC, checking public websites, badssl.com's deliberately broken sites and its own host from the PC and a laptop over a day, except where a caption says a demo instance: Telemetry, Statistics, the status page, the per-region chart and the test call's attachments, from one with weeks of history.

@@ -19,6 +19,7 @@ A phone system with more than one PBX still has one front door: the carrier send
 | **Failover** | On no answer, 5xx or a network error, try the next PBX, but never once the caller has heard ringing |
 | **Timers** | 2 s to hear anything from a PBX, 8 s per call to start ringing, then as long as it rings |
 | **The awkward cases** | CANCEL at every stage, ACK absorption, retransmissions, late answers, in-dialog requests, restarts with calls up |
+| **Web page** | An optional page showing the running config, pool health and the last 50 calls with a ladder for each, where config edits can be checked and applied without dropping calls |
 | **Tested** | 28 wire scenarios in two Record-Route modes, and real calls to FreePBX 17 / Asterisk 22 |
 
 CallStork started as a Kamailio 6.1 reference configuration, a YAML contract and a test harness. The standalone program, in Go on the `sipgo` library, now runs the same wire scenarios and is being built out (Phase 1).
@@ -75,6 +76,24 @@ Two things learned from the run are written up in the repository. FreePBX accept
 
 ---
 
+## A web page for the running proxy
+
+CallStork can serve a small web page, off unless it's started with `--web-listen`. It shows what the running proxy is doing: its listeners, peers, rules in order, each pool's members with their health and call counts, and its carrier registrations. Passwords are never shown, only the name of the environment variable each one is read from.
+
+Below that are the last 50 calls that matched a rule, newest first, with each PBX tried and what it did. Selecting a call's ID draws its ladder: every SIP message between the caller, CallStork and the PBXs, timed from the INVITE.
+
+![The recent calls from a lab run: answered calls, failovers, a busy number, a cancelled call and a 503 when both PBXs were silent; below, the ladder of a failover in which the first PBX gave no answer for 2 s and the second answered](images/06-web-calls.png)
+
+*Calls from the wire scenarios run against a local CallStork. In the ladder, the first PBX said nothing, so at 2,000 ms CallStork tried the second, which answered 1 ms later.*
+
+The config can be edited on the same page. **Check draft** shows the same problems `callstork check` would, with line and column. **Apply and reload** writes the file and reloads it the same way a SIGHUP does. New rules, peers and pools take effect for the next call, and calls already up finish under the old ones. A config that doesn't load is never written, and if the reload is refused, for example because a listening address changed, the old file is put back. Each apply is listed with its result.
+
+![A draft with a mistake, "attempt_timeout: 2 seconds", rejected at line 11 column 20 with the reason; below, an earlier apply that succeeded](images/07-web-apply.png)
+
+Viewing and editing need two different tokens, so a token handed out for watching can't change anything. The page has no HTTPS of its own, so it is meant for the machine itself or behind a proxy that adds it. The calls and the apply history are kept in memory and cleared by a restart.
+
+---
+
 ## How it runs
 
 The reference is a single Kamailio configuration file plus two data files, the allowed peers and the pool members. It runs in the official Kamailio container image. One script starts a fresh Kamailio container for each scenario and runs the whole suite. The harness needs only Python 3. On WSL2 the suite runs inside a Podman pod: mirrored networking there drops loopback UDP packets over 1472 bytes, which the oversized-INVITE test sends.
@@ -84,7 +103,8 @@ The reference is a single Kamailio configuration file plus two data files, the a
 Phase 1 of a planned product, in progress: the standalone `callstork` program exists and runs the same wire scenarios as the Kamailio reference.
 
 - **Working:** the Kamailio reference and the harness; the `callstork` program with `check` (validates a config, with line and column for every problem), `test` (a dry run that explains which rule wins for a number, plus number tables and the wire scenarios) and `run` (the proxy). `run` has all four pool strategies, passive health checks, serial failover, Record-Route in both modes, UDP, TCP, TLS and IPv6, and registering to a carrier with digest auth, with the password read from the environment and never logged. A 200 that arrives after CallStork has given up on an attempt is answered and hung up on the PBX, and the real-PBX run is a repeatable tool.
-- **Next:** the first web page is in: an opt-in, read-only view of the running config and live state (pools, health, registrations) behind a bearer token, with no secrets shown. Editing it, and running on an always-on host, come next. A review confirmed the SIP digest password is never stored or logged. The plan is tracked as [issues](https://github.com/chrisnock-personal/callstork/issues).
+- **Also working:** the web page above, with separate view and edit tokens. After every run of the wire scenarios, CI compares CallStork's SIP messages with the Kamailio reference's, message by message, and fails on any difference that isn't on the list of known ones, each listed with its reason (mostly how the `sipgo` library builds an ACK or answers a CANCEL). A review confirmed the SIP digest password is never stored or logged.
+- **Next:** running on an always-on host; sign-in with named users and an audit log for the web page. The plan is tracked as [issues](https://github.com/chrisnock-personal/callstork/issues).
 - **Not yet:** a real carrier or SIP peer in front of it.
 
 Source and reference documentation: [github.com/chrisnock-personal/callstork](https://github.com/chrisnock-personal/callstork).

@@ -17,7 +17,7 @@ CallRaven is for the people who build, run and change phone systems: PBXs, SIP t
 | **Softphone** | SIP over UDP, TCP, TLS and WebSocket; IPv4 and IPv6; Opus, G.722, G.711, and AMR or G.729 on receive if enabled; SRTP; optional H.264 video; STIR/SHAKEN caller-identity checks; hold, call waiting, transfers, 3-way conference; DTMF both ways |
 | **Every call recorded and measured** | A packet capture of every SIP message and all the audio, a SIP ladder diagram, live MOS, loss, jitter and round-trip time, call-quality trends over weeks |
 | **Every word transcribed** | Live and post-call transcription on the box (Whisper), split by who was speaking; recordings kept locally or sent to a SIP-REC recorder |
-| **Automated testing** | Test plans, IVR mapping with change detection, voicebot tests with a scripted or AI caller, load testing, sign-off reports |
+| **Automated testing** | Test plans, IVR mapping with change detection, voicebot tests with a scripted or AI caller, load testing, sign-off reports, scheduled runs with webhook or Slack alerts |
 | **AI where it helps** | Plain-English explanations of failed calls, AI-judged checks, an AI caller and an AI voicebot, with Claude or a model you run yourself |
 | **Built to be driven** | A REST API and WebSockets for everything the UI does, an OpenAPI spec, and one call to run any test from CI and get a pass or fail |
 
@@ -138,6 +138,12 @@ How does the PBX cope with 50 calls at once? CallRaven places them, from a block
 ![A load run: 20 calls from 10 extensions, all answered](images/11-load-calls.png)
 
 *20 calls from 10 extensions to a FreePBX echo test, 10 at once: all answered, setup p95 32 ms, no loss, MOS 4.37. A registration run on the same extensions registered all 10 in 17 ms (p95), refreshed and unregistered them.*
+
+### Scheduled runs and alerts
+
+A test plan can also run on its own, so CallRaven keeps watching a phone system instead of only signing it off. Each schedule runs one plan every so often (every 15 minutes, every 6 hours) or at set times written the way cron writes them (`0 3 * * 1-5` is 3 a.m. on weekdays). When a run fails, CallRaven posts it to an alert URL: what failed and at which step, how many runs in a row have failed and since when, and a link to the run. Every failed run is posted, and so is the first pass after a failure; a normal pass sends nothing unless you ask for every run. A Slack incoming webhook gets the same as a Slack message; any other URL gets JSON. **Test alert** checks the URL before you rely on it.
+
+Each schedule shows its last result, its failure streak, when it runs next and whether the last alert got through, and can be paused or run on the spot. Scheduled runs take turns with everything else: one that comes due during a call waits a minute and tries again, without counting as a failure. The alert URL is kept encrypted, because a Slack webhook's address is its password, and the page only ever shows its host.
 
 ### From CI
 
