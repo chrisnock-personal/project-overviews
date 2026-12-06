@@ -22,6 +22,7 @@ Source code: [github.com/chrisnock-personal/marginalia](https://github.com/chris
 | **Publishing** | One branch and one commit with the edited pages, images and comments, then a pull request on GitHub. Only what you changed is rewritten. Your own checkout is never touched, and publishing stops if the base branch moved after you opened the page |
 | **Export** | A single self-contained HTML file with print styles and the images embedded, with the comments as an appendix if you want them |
 | **Sources and sign-in** | Local git repositories, kept up to date with their `origin`, and GitHub repositories through its API. Sign in to GitHub with an OAuth App or a personal access token, held only in the server's memory |
+| **Desktop app** | Installers for Windows, macOS and Linux that run the same editor in its own window, with git bundled, a folder picker for adding repositories and a GitHub sign-in by code |
 
 ---
 
@@ -40,6 +41,10 @@ The editor works on the formatted page, not on Markdown syntax, and stays out of
 *Alex joins the onboarding table. The top bar now shows "1 file changed".*
 
 **Images** go in four ways: by URL (or a path in the repository), by choosing files, by pasting from the clipboard, or by dropping them on the page. Pasted, dropped and chosen images are kept in an `assets/` folder next to the document and travel in the same commit as the text. Until then they exist only in your browser. Images already in the repository are shown from the base branch, with links relative to the page, as GitHub would show them.
+
+**New pages** start from **+ New file** in the file list: give the page a name and a folder (`.md` is added for you) and it opens straight away with a title heading. It is listed as **added** when you publish, and can be discarded from the file list before then.
+
+**Several pages in one review.** Unpublished edits are kept per page, so you can move between files, and back, without losing anything: text, staged images, moves and comments all wait for the next publish, which includes every changed page. Closing the browser tab with unpublished work asks first.
 
 **Only what you changed is rewritten.** The editor rebuilds the page's Markdown when you publish, which would normally re-pad every table and shift blank lines. Marginalia puts back the original text of every table you didn't touch, writes changed tables in compact form and keeps the file's final newline. When the publish shown below moved an image, the runbook's diff was exactly one line: the image link.
 
@@ -133,13 +138,15 @@ On a narrow screen the top bar shrinks to the file name and **Publish**, with Ex
 
 One Node.js process serves the editor and its API; there is nothing else to run, and no database. It needs `git` for local repositories (and the GitHub CLI to open pull requests from them). It's set up with environment variables: the local repository paths, an optional GitHub token or OAuth App, and the port. The editor is built with React and TipTap, and the server with Express.
 
+### Desktop app
+
+For people who don't use a terminal, Marginalia is also built as a desktop app with Electron: an `.exe` installer for Windows, a `.dmg` for macOS, and an AppImage or `.deb` for Linux. It runs the same editor and server inside the app, listening only on the machine itself behind a secret made fresh at each launch. Git comes bundled, so nothing else has to be installed. **Add** in the file list picks a repository folder with the system's folder dialog. GitHub sign-in works by entering a code at github.com/login/device, and the token is kept encrypted in the system's credential store.
+
 ## Status
 
-An early prototype (version 0.1.0, November 2026), built for one person at a time: one GitHub identity per server, and one open document at a time. 35 automated tests cover comment anchoring, the `comments.json` format, image path rewriting, Markdown table preservation, the export, the publish file list, conflict detection, OAuth and both git providers, alongside a TypeScript type check. Everything on this page was checked by running it against the demo repository, publishing to a real git remote and reading back the commits it made.
-
-Since then, unpublished edits are kept when you switch files, and new Markdown files can be created from the editor.
+An early prototype (version 0.1.0, November 2026), built for one person at a time: one GitHub identity per server. 58 automated tests cover comment anchoring, the `comments.json` format, image path rewriting, Markdown table preservation, the export, the publish file list, conflict detection, OAuth, new files and both git providers, alongside a TypeScript type check; CI runs them, the web build and the desktop build on every change. Everything on this page was checked by running it against the demo repository, publishing to a real git remote and reading back the commits it made.
 
 Known gaps:
 - Comments are not posted as GitHub review comments; they stay in `comments.json`.
 - Conflicts are detected but not merged.
-- The web version needs Node.js, git and an environment variable to set up. A desktop app for Windows, macOS and Linux now avoids that: it bundles git, adds repositories from a folder picker and signs in to GitHub with a device code. It has been run on Linux; packaged installers and a real GitHub sign-in are not yet tested.
+- The desktop app has been run on Linux; its packaged installers, and a real GitHub sign-in by code (which needs a registered OAuth client id), are not yet tested.

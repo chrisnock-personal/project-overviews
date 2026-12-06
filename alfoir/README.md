@@ -73,7 +73,7 @@ Targets are what the checks run against: a server, a website, an API, a device, 
 
 ## Run it when it should run
 
-An automation joins a script or flow to a target or a whole group of targets and says when to run it: by hand, on a cron schedule, from an inbound webhook (a CI pipeline, another system), or when an SNMP trap arrives. Targets in a group run in parallel up to a limit you set, and a run can have a time limit of its own.
+An automation joins a script or flow to a target or a whole group of targets and says when to run it: by hand, on a cron schedule, from an inbound webhook (a CI pipeline, another system), or when an SNMP trap arrives. A webhook caller can send an idempotency key, so a retried request returns the first run's answer instead of starting a second one. Targets in a group run in parallel up to a limit you set, and a run can have a time limit of its own.
 
 ![An automation's schedule, with its time zone and next runs](images/06-schedule.png)
 
@@ -147,15 +147,15 @@ Alert rules decide when to tell someone: a run fails, times out or errors; it fa
 
 *The demo's rules: certificates under 30 days, any public site slower than 1 s (it fired once, when Cloudflare took 1,122 ms), the laptop's host checks failing three times in a row, the badssl.com checks failing, and the backup job's heartbeat being missed.*
 
-An alert can also **fix the problem**. A threshold rule on one target can start a remediation automation when it trips: clear a full spool, restart a stuck service, rotate a log. The fix runs every time the condition is met, independent of the notification cooldown, so a recently sent alert never holds a fix back. Only automations marked as remediation-eligible, on the rule's own target, can be used.
+An alert can also **fix the problem**. A threshold rule on one target can start a remediation automation when it trips: clear a full spool, restart a stuck service, rotate a log. Only automations marked as remediation-eligible, on the rule's own target, can be used, and the notification cooldown never holds a fix back.
+
+Each problem being fixed is tracked as an **incident**, one per target and rule, with a timeline of everything that happened: the alerts, each fix and its result, and the checks after it. A fix isn't assumed to have worked. After a grace period (90 s by default) Alfoir runs a verification check, the alerting check itself unless the rule names another, and closes the incident as recovered only if it passes. If it fails, the fix is tried again after a backoff, up to the rule's maximum number of attempts, and then the incident is escalated, with an escalation alert sent through the outbound webhooks straight away, whatever the cooldown. A rule can instead leave it unresolved without paging anyone. Alerts that repeat while a fix is running, being verified or already escalated are added to the incident's timeline, but never start a second fix. The Dashboard lists recent incidents with their timelines, and so does the API.
 
 ![A spool emptied by its own alert rule, over and over](images/16-remediation.png)
 
 *A stand-in job on the laptop drops two files a minute into a spool, and a check counts them every five minutes. Each time the count went over 20 (30 files, at 07:05 and again at 07:33, after the laptop briefly slept), the rule started the clean-up by itself and the spool emptied. No one touched it.*
 
 ![The rule behind it, with its remediation](images/17-remediation-rule.png)
-
-Each fix is tracked as an **incident**: one per target and rule, with a timeline of the alerts, the fix attempts and whether a check run afterwards confirmed the problem had gone. A rule can limit how many attempts it makes and wait longer between them, and escalates when the attempts run out or the check fails. Incidents show in the Alarms view and the API.
 
 **Heartbeat monitors** work the other way round, for jobs Alfoir doesn't run itself: a backup script or a cron job pings a URL when it finishes, and Alfoir raises an alarm when the ping doesn't come.
 
@@ -228,4 +228,4 @@ One container with PostgreSQL, the Node.js backend and the web UI behind nginx, 
 
 ## Status
 
-Alfoir is under active development. A unit-test suite runs with every change, regression tests run catalog checks against real containers, and the catalog's scripts are checked against real systems before they ship. Everything in this overview was captured from one running instance on a home PC, checking public websites, badssl.com's deliberately broken sites and its own host from the PC and a laptop over a day, except where a caption says a demo instance: Telemetry, Statistics, the status page, the per-region chart and the test call's attachments, from one with weeks of history.
+Alfoir is under active development. Recovery incidents are new (December 2026): a verification check or retry that is waiting when the server restarts is not yet picked up again afterwards. A unit-test suite runs with every change, regression tests run catalog checks against real containers, and the catalog's scripts are checked against real systems before they ship. Everything in this overview was captured from one running instance on a home PC, checking public websites, badssl.com's deliberately broken sites and its own host from the PC and a laptop over a day, except where a caption says a demo instance: Telemetry, Statistics, the status page, the per-region chart and the test call's attachments, from one with weeks of history.
