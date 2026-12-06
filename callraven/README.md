@@ -17,7 +17,7 @@ CallRaven is for the people who build, run and change phone systems: PBXs, SIP t
 | **Softphone** | SIP over UDP, TCP, TLS and WebSocket; IPv4 and IPv6; Opus, G.722, G.711, and AMR or G.729 on receive if enabled; SRTP; optional H.264 video; STIR/SHAKEN caller-identity checks; hold, call waiting, transfers, 3-way conference; DTMF both ways |
 | **Every call recorded and measured** | A packet capture of every SIP message and all the audio, a SIP ladder diagram, live MOS, loss, jitter and round-trip time, call-quality trends over weeks |
 | **Every word transcribed** | Live and post-call transcription on the box (Whisper), split by who was speaking; recordings kept locally or sent to a SIP-REC recorder |
-| **Automated testing** | Test plans, IVR mapping with change detection, voicebot tests with a scripted or AI caller, load testing, sign-off reports |
+| **Automated testing** | Test plans, IVR mapping with change detection, voicebot tests with a scripted or AI caller, load testing, scheduled runs with webhook or Slack alerts, sign-off reports |
 | **AI where it helps** | Plain-English explanations of failed calls, AI-judged checks, an AI caller and an AI voicebot, with Claude or a model you run yourself |
 | **Built to be driven** | A REST API and WebSockets for everything the UI does, an OpenAPI spec, and one call to run any test from CI and get a pass or fail |
 
@@ -42,6 +42,8 @@ It also gets the awkward corners of SIP right, the ones that interop testing fin
 Video is optional and off until you turn it on. Upload any clip and CallRaven transcodes it once to H.264 (Constrained Baseline, 640x480 at 25 fps), the profile desk phones and PBXs expect. A call can then send that clip while it records whatever comes back. The Video Files list shows each clip's H.264 profile, size, frame rate and frame count, so you know exactly what you are offering.
 
 During a call, the Video panel shows both directions: the clip going out, and a still of the far end's picture about once a second. If the incoming video stops, "No frames for N s" appears within about three seconds, and it clears as soon as frames return. A far end that hasn't sent a keyframe yet shows as waiting, not as frozen, so "the picture's frozen" stops being a guess. The stills are made from the newest keyframe on the box, never saved, and capped so a load test of many video calls can't swamp the machine.
+
+A phone on mobile data or a stream relayed by a PBX may send a keyframe only every ten seconds or more. When both ends agree to it in the call setup, CallRaven asks the far end for a fresh keyframe (an RTCP picture-loss request) instead of waiting, and when the far end asks CallRaven, it resends its latest keyframe. The call card counts the requests each way. Some PBXs drop that part of the call setup, and then the picture waits for the sender's next keyframe as before.
 
 ![A two-way video call: the far end's picture updating as still 28, and the outgoing test clip below it](images/13-video-call.png)
 
@@ -139,6 +141,12 @@ How does the PBX cope with 50 calls at once? CallRaven places them, from a block
 
 *20 calls from 10 extensions to a FreePBX echo test, 10 at once: all answered, setup p95 32 ms, no loss, MOS 4.37. A registration run on the same extensions registered all 10 in 17 ms (p95), refreshed and unregistered them.*
 
+All three modes were later run at a larger size against a FreePBX 17 virtual machine: 50 of 50 phones registered (p95 8 ms) and refreshed, 77 of 77 calls answered with 20 at once (setup p95 18 ms, MOS 4.37), and 40 of 40 calls from the PBX answered. That run found and fixed a false "wrong password": a duplicated 401 challenge is now treated as the retransmission it is.
+
+### On a schedule
+
+A saved test plan can run on its own, every few minutes or at cron times. When a run fails, CallRaven posts an alert to a webhook or a Slack channel, and sends one all-clear when it passes again. Each schedule shows its last result, how long it has been failing and when it runs next, and can be paused, run now or sent a test alert. Scheduled runs take turns with manual ones, and the webhook address is stored encrypted, like the other credentials.
+
 ### From CI
 
 Everything above runs through the API, and one request, `POST /api/runs`, starts any test and answers with a verdict when it's done, with a JUnit report for the CI job. A nightly job can map the IVR, run the voicebot tests and fail the build when something changed.
@@ -179,3 +187,5 @@ One container (Docker or Podman), host networking, running as an ordinary user r
 ## Status
 
 CallRaven is under active development. Its own CI places real calls through Asterisk on every change: calls and transfers, codecs, SRTP, IPv6, PRACK, T.38, H.264 video, test plans, IVR maps, voicebot tests and load runs among them. Video calls send a prepared clip, record what comes back, and show the far end's picture during the call; smooth live playback in the browser could come later.
+
+CallRaven is released under the MIT licence.

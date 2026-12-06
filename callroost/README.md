@@ -142,7 +142,7 @@ A scenario can also record every answered call over SIPREC, not just these six. 
 
 ## Call records for CallOwl, in Open CDR
 
-Every finished call becomes Open CDR records, one per channel, using the same Asterisk mapping CallNest uses for recordings, so a recording and its call record share an ID. Queues, agents, transfers and IVR paths are in the record; so is the SIP Call-ID. Records go to CallOwl as calls finish, and wait and retry while it's down.
+Every finished call becomes Open CDR records, one per channel, using the same Asterisk mapping CallNest uses for recordings, so a recording and its call record share an ID. Queues, agents, transfers and IVR paths are in the record; so is the SIP Call-ID. Records go to CallOwl as calls finish, and wait and retry while it's down. The checks then read each record back from CallOwl, so a record CallOwl rejected, lost or changed is named, rather than trusting that the send worked.
 
 ![The Open CDR records and whether CallOwl has them](images/08-open-cdr.png)
 
@@ -174,6 +174,14 @@ A second CallRoost, in its own network namespace, applies loss, delay and jitter
 
 ---
 
+## One command to check the fixture
+
+`roost selftest` checks that CallRoost itself is still right before anyone trusts a test against it. Every scenario must load and every IVR must render, and the IVR maps and fault-number outcomes must still match the pinned answers; a one-word change to a prompt fails by name. It then places the live calls: every number's outcome, the call records, and the recording and SIPREC faults. A quick profile skips the slowest numbers, a full one places every call, and `--fresh` starts from empty call data while keeping passwords and certificates.
+
+`roost verify` works the other way round: it takes the calls another tool made since a given time and checks each one against its expected records, naming any difference, unexpected number or missing recording. It places no calls.
+
+---
+
 ## How it runs
 
 One container: Asterisk 20, the YAML compiler, an HTTP API and the web UI on port 8160, and SQLite for the call log. The API and UI are HTTPS only: CallRoost makes a self-signed certificate on first start, and you can upload your own on its Certificate page, which the server switches to without a restart. It uses host networking, with its own SIP and RTP ports so it can share a machine with CallRaven. Everything the UI shows is in the API, documented in OpenAPI, behind an API key with a read-only variant.
@@ -182,4 +190,4 @@ One container: Asterisk 20, the YAML compiler, an HTTP API and the web UI on por
 
 ## Status
 
-CallRoost is the lab fixture the other tools in the family are tested against. Its rule is that nothing goes in without its expected output: every feature came with the answer a test should get, and was checked with real calls, not only unit tests. Recorders are read through adapters, with CallNest the first, so other recorders can be checked against the same answers. Next is a second peer that isn't Asterisk, rvoip, so that call testers meet a SIP stack with different habits.
+CallRoost is the lab fixture the other tools in the family are tested against. Its rule is that nothing goes in without its expected output: every feature came with the answer a test should get, and was checked with real calls, not only unit tests. Recorders are read through adapters, with CallNest the first, so other recorders can be checked against the same answers. A second peer that isn't Asterisk, rvoip, is in, with its own fault numbers (7704 to 7707), so call testers meet a SIP stack with different habits. Next is an H.264 video endpoint, and running the self-test's live checks against CallOwl on the lab PC.
