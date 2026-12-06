@@ -60,6 +60,8 @@ Network equipment speaks SNMP, so Aggre/Gator has a trap receiver (SNMP v2c, UDP
 
 The community string tells Aggre/Gator which organisation a trap belongs to, even from a device it has never seen. Every trap is logged with how it was routed, or that it wasn't. Of the 97 traps in this run, 87 were routed by community rule, 2 by source rule, 5 came in through the AggreGator MIB, and 3 went unrouted: two router cold starts on the `public` community and one test trap.
 
+Since that run, the community string is treated as the password it is in SNMPv2c: each organisation's is random by default, at least 12 characters, and can't be `public` or `private`. A trap with a community string that belongs to no organisation is rejected without being stored or logged, and the SNMP panel counts it as rejected; the two `public` cold starts above would now be turned away.
+
 ![The SNMP panel: four routing rules for Demo Telecom, and the trap log showing linkDown and linkUp from two routers, a UPS on battery, and AggreGator-MIB fault traps](images/05-snmp.png)
 
 *Demo Telecom's routing rules (two by community and trap OID, two by the UPS's own address) and its trap log. Four simulated devices, each a container with its own address, sent the traps: two routers flapping interfaces, a UPS at the Edinburgh exchange losing mains, and the fibre monitor.*
@@ -126,7 +128,7 @@ Inside an organisation, **viewers** can read events and reports, **editors** can
 
 ![System Health: host CPU, memory and disk, database size, table sizes and the live backend log, with a timed-out payment in it](images/12-health.png)
 
-The **Audit Log** records every sign-in, every policy change and every ingested event, with who did it and from where, and can be filtered by action and actor.
+The **Audit Log** records every sign-in and every change to the configuration (policies, users and passwords, webhooks, SNMP sources and rules, organisations and system settings) with who did it and from where, and what happens to each group as events arrive: opened, an event added, closed. Secrets are kept out of the entries. It can be filtered by action and actor.
 
 ![The Audit Log filtered to one user: sign-ins and the three policies they created](images/10-audit.png)
 
@@ -134,7 +136,7 @@ The rest:
 
 - **Import/Export** downloads all of an organisation's policies as a JSON bundle and uploads one, updating policies by name.
 - **Data Retention** purges an organisation's completed groups and audit entries older than a given number of days.
-- **Backup** (superadmin) downloads a full `pg_dump` of the database. The demo database's backup was 13 MB, covering 22 tables.
+- **Backup** (superadmin) downloads a full `pg_dump` of the database, and can be restored from the same page. The demo database's backup was 13 MB, covering 22 tables. Given one or more [age](https://age-encryption.org) public keys, every backup is encrypted to them before it leaves the server.
 - **Database maintenance** (superadmin) shows table statistics and runs `VACUUM ANALYZE`.
 
 ---
@@ -147,12 +149,12 @@ The UI is a client of the REST API, so anything it does can be scripted: ingest,
 
 ## How it runs
 
-One container holds PostgreSQL 16, the Node.js/Express backend and nginx serving the React frontend, managed by supervisord, and starts with Podman or Docker Compose. Completed groups are stored in quarterly partitions that a background job creates ahead of time. The base image can be Ubuntu, Debian, Fedora, Rocky, Alma or Amazon Linux.
+One container holds PostgreSQL 16, the Node.js/Express backend and nginx serving the React frontend, managed by supervisord, and starts with Podman or Docker Compose. The UI and API are HTTPS only (TLS 1.2 and 1.3), with plain HTTP redirected. On first start it makes a self-signed certificate for the host's names and addresses; your own certificate can be uploaded in Settings, where it is checked, installed without a restart, and rolled back if nginx won't take it. Stored credentials, such as webhook secrets and the SMTP password, are encrypted with a key kept in their own volume. Completed groups are stored in quarterly partitions that a background job creates ahead of time. The base image can be Ubuntu, Debian, Fedora, Rocky, Alma or Amazon Linux.
 
 ---
 
 ## Status
 
-A working prototype. The backend has 59 automated tests (Vitest, against a real PostgreSQL) covering the ingest engine, tenancy isolation, row-level security, SNMP routing, partitioning, authentication and backup, and CI runs lint, type checks, builds, the tests, dependency audits and a container build with a health-check smoke test.
+A working prototype. The backend has 110 automated tests (Vitest, against a real PostgreSQL) covering the ingest engine, tenancy isolation and row-level security route by route, SNMP routing, partitioning, authentication, auditing, metrics, and backup and restore, and CI runs lint, type checks, builds, the tests, dependency audits and a container build with a health-check smoke test.
 
 The screenshots come from a run on 3 November 2026: about 6,000 backdated groups over 30 days for two organisations, then 30 minutes of live HTTP traffic and SNMP traps from four simulated devices.

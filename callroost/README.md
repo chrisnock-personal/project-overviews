@@ -24,6 +24,7 @@ It started as a simple test harness for my own tools: a few IVRs for CallRaven's
 | **SIPREC from the PBX** | Every call recorded over SIPREC if a scenario asks, with agents added to the session as they join, and six numbers that each get one thing wrong in the session or its metadata, for testing a SIPREC recorder |
 | **CDR dialects** | The same calls in three invented vendor formats, each with an answer key, for testing tools that map vendor data |
 | **Twins and bad networks** | An IVR cloned from a CallRaven map, and a second instance with loss and jitter applied |
+| **Checks for test runs and itself** | `roost verify` checks every call a test run made, including what reached CallOwl; `roost selftest` checks the fixture before a suite relies on it |
 
 ---
 

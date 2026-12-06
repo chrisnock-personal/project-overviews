@@ -188,4 +188,3 @@ One container (Docker or Podman), host networking, running as an ordinary user r
 
 CallRaven is under active development. Its own CI places real calls through Asterisk on every change: calls and transfers, codecs, SRTP, IPv6, PRACK, T.38, H.264 video, test plans, IVR maps, voicebot tests and load runs among them. Video calls send a prepared clip, record what comes back, and show the far end's picture during the call; smooth live playback in the browser could come later.
 
-CallRaven is released under the MIT licence.
