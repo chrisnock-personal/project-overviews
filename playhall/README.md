@@ -158,7 +158,7 @@ Three party games are our own. **Clue Words** is a team word game for four on a 
 
 Moves are animated so you can follow what happened: dice tumble, Snakes and Ladders tokens walk and climb or slide, Ludo tokens step and captured ones go home, checkers hop, Four in a Row discs bounce, Sea Battle missiles arc in and land with a flash or a splash, cards are dealt from a deck that riffles, chips slide to the pot and on to the winner, and Ship2Shore's orders fly in when they're passed to you. Each comes with a short **table sound** (dice, cards, chips, moves, shots, your turn, the move timer running low, the end of a game), made in the browser rather than played from files. They're kept quiet under voice chat and quieter still while someone is talking. A speaker button in the room mutes them or sets the volume, and they're off for people watching unless they turn them on.
 
-Every game can be replayed move by move once it's over, with cards kept hidden that weren't shown at the time, and the players can ask for a rematch that starts when they all agree.
+Every game can be replayed move by move once it's over, from the first move with the controls always on screen, with cards kept hidden that weren't shown at the time, and the players can ask for a rematch that starts when they all agree.
 
 Every game explains itself. The **Rules** tab in any room, and **How to play** when you pick a game in the lobby, give the goal in a sentence and then the essentials: taking turns, how the pieces move, how a game ends, and a few tips. Each new game has to come with its own.
 
@@ -243,7 +243,7 @@ A room can also have a **password**. The host and anyone already playing go stra
 
 ## Points, leaderboards and everyone's record
 
-Every finished game is scored: **3 points for a win, 1 for a draw, 0 for a loss** (in games for three or more, second place will earn 1). The leaderboard ranks players for this week, this month and all time, separately for each game and for all games together, once they've played five games in the period. Only games between people with accounts, in rooms set to count, are scored; a game the host stopped doesn't count.
+Every finished game is scored: **3 points for a win, 1 for a draw, 0 for a loss** (in games for three or more, second place will earn 1). The leaderboard ranks players for this week, this month and all time, separately for each game and for all games together, once they've played five games in the period. The game is picked from a searchable list that starts on All games and shows how many have played each. Only games between people with accounts, in rooms set to count, are scored; a game the host stopped doesn't count.
 
 The top three stand on a podium, on gold, silver and bronze steps with a crown to match, and the leader gets a glow and a few sparkles. The table below puts the same crowns next to the top three (players who tie share one), shows each player's points as a bar against the leader's, and puts a flame next to anyone who has won three or more in a row.
 

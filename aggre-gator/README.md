@@ -141,7 +141,7 @@ The rest:
 
 ## The API
 
-The UI is a client of the REST API, so anything it does can be scripted: ingest, event queries and stats, policies, webhooks, SNMP sources and rules, users, organisations and the administration functions. An OpenAPI 3 spec is served with Swagger UI at `/api/v1/docs`. Stats and performance queries are cached briefly and say so in an `X-Cache` header.
+The UI is a client of the REST API, so anything it does can be scripted: ingest, event queries and stats, policies, webhooks, SNMP sources and rules, users, organisations and the administration functions. An OpenAPI 3 spec, generated at build time, is served with Swagger UI at `/api/v1/docs`, and a Prometheus endpoint at `/metrics` reports request times, events ingested per policy and open groups. Stats and performance queries are cached briefly and say so in an `X-Cache` header.
 
 ---
 

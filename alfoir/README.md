@@ -155,6 +155,8 @@ An alert can also **fix the problem**. A threshold rule on one target can start 
 
 ![The rule behind it, with its remediation](images/17-remediation-rule.png)
 
+Each fix is tracked as an **incident**: one per target and rule, with a timeline of the alerts, the fix attempts and whether a check run afterwards confirmed the problem had gone. A rule can limit how many attempts it makes and wait longer between them, and escalates when the attempts run out or the check fails. Incidents show in the Alarms view and the API.
+
 **Heartbeat monitors** work the other way round, for jobs Alfoir doesn't run itself: a backup script or a cron job pings a URL when it finishes, and Alfoir raises an alarm when the ping doesn't come.
 
 ![A heartbeat monitor gone overdue](images/18-heartbeat.png)
@@ -198,7 +200,7 @@ With [CallRaven](../callraven/README.md), a containerised SIP test phone, Alfoir
 ## Run it like a product
 
 - **Users and roles:** viewer, editor and admin; user groups that limit which targets their members see; email two-factor codes; single sign-on with Microsoft Entra ID; LDAP and Active Directory.
-- **Secure by default:** HTTPS from the first start (self-signed until you add a certificate), credentials encrypted at rest, rate limits on login and other public endpoints, revocable sessions, and an audit log of every change.
+- **Secure by default:** HTTPS from the first start (self-signed until you add a certificate), no default passwords (the first sign-in sets a new one), credentials and scheduled backups encrypted at rest, a verified TLS link to PostgreSQL, a self-hosted AI model on another machine used only behind a token, rate limits on login and other public endpoints, revocable sessions, and an audit log of every change.
 - **Housekeeping:** retention for runs, screenshots, attachments and logs; backups and restores, scheduled or by hand; database maintenance (VACUUM and ANALYZE, table sizes, purging old runs); import and export of scripts, flows and automations between instances.
 - **Organising:** tags across scripts, flows and automations; maintenance windows for targets being worked on; silent mode for an automation that should run without alerting.
 - **Help built in:** the User Guide and Admin Guide are part of the app, with **Ask the Guide** to answer a question from them.
