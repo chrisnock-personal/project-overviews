@@ -75,6 +75,12 @@ Two things learned from the run are written up in the repository. FreePBX accept
 
 ---
 
+## Checked against Kamailio, message by message
+
+Every CI run compares the program's SIP messages with the Kamailio reference for each scenario both can run: direction, method or status, Via and Record-Route, Route, Contact and Max-Forwards. The differences that remain are listed in the repository with a reason for each (most come from how the `sipgo` library builds its own ACKs and answers a CANCEL), so a new difference fails the build. The first comparison found two real bugs, both fixed: the second PBX in a pool was sent a Max-Forwards one lower than it should have been, and a late answer on an abandoned attempt could be left without an ACK and BYE.
+
+---
+
 ## How it runs
 
 The reference is a single Kamailio configuration file plus two data files, the allowed peers and the pool members. It runs in the official Kamailio container image. One script starts a fresh Kamailio container for each scenario and runs the whole suite. The harness needs only Python 3. On WSL2 the suite runs inside a Podman pod: mirrored networking there drops loopback UDP packets over 1472 bytes, which the oversized-INVITE test sends.
@@ -84,7 +90,8 @@ The reference is a single Kamailio configuration file plus two data files, the a
 Phase 1 of a planned product, in progress: the standalone `callstork` program exists and runs the same wire scenarios as the Kamailio reference.
 
 - **Working:** the Kamailio reference and the harness; the `callstork` program with `check` (validates a config, with line and column for every problem), `test` (a dry run that explains which rule wins for a number, plus number tables and the wire scenarios) and `run` (the proxy). `run` has all four pool strategies, passive health checks, serial failover, Record-Route in both modes, UDP, TCP, TLS and IPv6, and registering to a carrier with digest auth, with the password read from the environment and never logged. A 200 that arrives after CallStork has given up on an attempt is answered and hung up on the PBX, and the real-PBX run is a repeatable tool.
-- **Next:** the first web page is in: an opt-in, read-only view of the running config and live state (pools, health, registrations) behind a bearer token, with no secrets shown. Editing it, and running on an always-on host, come next. A review confirmed the SIP digest password is never stored or logged. The plan is tracked as [issues](https://github.com/chrisnock-personal/callstork/issues).
+- **Web page:** opt-in and behind a token, with no secrets shown. It shows the running config and live state (pools, health, registrations), and the last 50 calls with each call's result, the PBXs it tried and a ladder of its SIP messages. With a separate editor token, a config draft can be checked and applied: the file is replaced and reloaded, and put back if the reload is refused. The last 20 applies are listed.
+- **Next:** sign-in and roles for the web page, and running on an always-on host. A review confirmed the SIP digest password is never stored or logged. The plan is tracked as [issues](https://github.com/chrisnock-personal/callstork/issues).
 - **Not yet:** a real carrier or SIP peer in front of it.
 
 Source and reference documentation: [github.com/chrisnock-personal/callstork](https://github.com/chrisnock-personal/callstork).
