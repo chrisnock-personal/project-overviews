@@ -108,14 +108,13 @@ Containers can keep their shaping across restarts: apply with `--persist` and ru
 
 ## How it runs
 
-Install it with pipx (or run it from a clone). It needs Python 3.11, `iproute2` and the kernel's netem modules (present in Fedora, Ubuntu and Microsoft's WSL2 kernel; `wanshape doctor` checks). Containers you own need no privileges. Host-port and VM shaping change the host's own interfaces, so they need root: run wanshape with `sudo`, or add `--sudo` to run only its `ip` and `tc` commands through sudo while everything else stays as you (this also works for rootful Docker containers). Every time the VM restart hook runs, it logs to the journal (`journalctl -t wanshape-vm-hook`).
+Install it from PyPI with `pipx install wanshape` (or run it from a clone). It needs Python 3.11, `iproute2` and the kernel's netem modules (present in Fedora, Ubuntu and Microsoft's WSL2 kernel; `wanshape doctor` checks). Containers you own need no privileges. Host-port and VM shaping change the host's own interfaces, so they need root: run wanshape with `sudo`, or add `--sudo` to run only its `ip` and `tc` commands through sudo while everything else stays as you (this also works for rootful Docker containers). Every time the VM restart hook runs, it logs to the journal (`journalctl -t wanshape-vm-hook`).
 
 ## Status
 
 An early but working tool, built in November 2026 and used on real calls.
 
 - **Tests:** over 320 unit tests, plus end-to-end tests that measure real round trips with and without shaping: rootless Podman containers (bridge, pasta, user-namespace variants, pods), rootful Docker containers, host ports in a private network namespace, a KVM virtual machine, and the live CallRaven calls above. GitHub Actions runs all of them on every change; they also pass on Fedora and under WSL2, where VM mode was run on real libvirt VMs (tap and macvtap, VM to VM, a restart, the time limit).
-- **Not done yet**, each tracked as an issue:
-  - Publishing to PyPI: the packaging and release workflow are ready; the PyPI project still has to be set up ([#29](https://github.com/chrisnock-personal/wanshape/issues/29)).
+- **Released:** version 0.5.0 is on [PyPI](https://pypi.org/project/wanshape/), published by GitHub Actions straight from a version tag, with no stored password or token.
 
 Source and documentation: [github.com/chrisnock-personal/wanshape](https://github.com/chrisnock-personal/wanshape).
