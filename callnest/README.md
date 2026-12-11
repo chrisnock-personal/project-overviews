@@ -231,7 +231,7 @@ This is tamper-evident, not WORM storage. CallNest will show that something chan
 
 **Admins** also manage everything: users, rules, retention, legal hold and integrity. Machines use API keys with their own roles, and an ingest key can upload but can't list or play anything.
 
-Sign-in has lockouts and rate limits, and passwords are stored hashed. **Two-step sign-in** uses any authenticator app, with single-use recovery codes, and can be required for admins or everyone. The audit log records every search, read, play and download, under the person or key that did it, and each recording shows its own.
+Sign-in has lockouts and rate limits, passwords are stored hashed, and a strict password policy (at least 12 characters, not containing the username) is the default. An admin can replace the HTTPS certificate from the web UI; the pair is checked before it's swapped in. **Two-step sign-in** uses any authenticator app, with single-use recovery codes, and can be required for admins or everyone. The audit log records every search, read, play and download, under the person or key that did it, and each recording shows its own.
 
 ![The second step of signing in: enter the 6-digit code from your authenticator app, or use a recovery code](images/22-two-step.png)
 
