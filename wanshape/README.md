@@ -82,7 +82,7 @@ The same calls with and without shaping, on the same machine, figures from CallR
 
 It works with VMs on libvirt's NAT and bridged networks and with VMs attached directly to a network card (macvtap), whose traffic directions run the other way round; wanshape measured that and handles it. Traffic between two VMs is shaped too: with only one of them shaped by 40 ms each way, a ping between them went from 0.6 ms to 80.9 ms.
 
-When a VM restarts, libvirt recreates its network device, often under a new name, and the shaping goes with it. `status` marks the target as stale, and `wanshape reapply` moves the shaping to the new device in one step. With `--persist` and a libvirt hook installed once, wanshape re-applies the shaping by itself whenever the VM starts. If the VM already has a bandwidth limit set in libvirt, wanshape says so and stops, rather than breaking it.
+When a VM restarts, libvirt recreates its network device, often under a new name, and the shaping goes with it. `status` marks the target as stale, and `wanshape reapply` moves the shaping to the new device in one step. With `--persist` and a libvirt hook installed once, wanshape re-applies the shaping by itself whenever the VM starts; on a real restart the VM moved to a new device and its measured delay was the same before and after. If the VM already has a bandwidth limit set in libvirt, wanshape says so and stops, rather than breaking it.
 
 VMs on libvirt's user-mode (passt) networking have no host device to shape. For those, wanshape explains why, lists the ports the VM forwards and prints the host-mode command that shapes them.
 
@@ -117,6 +117,5 @@ An early but working tool, built in November 2026 and used on real calls.
 - **Tests:** over 280 unit tests, plus end-to-end tests that measure real round trips with and without shaping: rootless Podman containers (bridge, pasta, user-namespace variants, pods), rootful Docker containers, host ports in a private network namespace, a KVM virtual machine, and the live CallRaven calls above. GitHub Actions runs all of them on every change; they also pass on Fedora and under WSL2, where VM mode was run on real libvirt VMs (tap and macvtap, VM to VM, a restart, the time limit).
 - **Not done yet**, each tracked as an issue:
   - Publishing to PyPI: the packaging and release workflow are ready; the PyPI project still has to be set up ([#29](https://github.com/chrisnock-personal/wanshape/issues/29)).
-  - The VM restart hook has re-applied shaping across a real libvirt restart; measuring the delay on the new device after that restart is still to do ([#28](https://github.com/chrisnock-personal/wanshape/issues/28)).
 
 Source and documentation: [github.com/chrisnock-personal/wanshape](https://github.com/chrisnock-personal/wanshape).
