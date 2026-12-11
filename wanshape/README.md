@@ -111,6 +111,10 @@ Install it with pipx (or run it from a clone). It needs Python 3.11, `iproute2` 
 An early but working tool, built in November 2026 and used on real calls.
 
 - **Tests:** over 100 unit tests, plus end-to-end tests that measure real round trips with and without shaping: rootless Podman containers (bridge, pasta, user-namespace variants, pods), rootful Docker containers, host ports in a private network namespace, a KVM virtual machine, and the live CallRaven calls above. GitHub Actions runs all of them on every change; they also pass on Fedora and under WSL2, where VM mode was run on real libvirt VMs (tap and macvtap, VM to VM, a restart, the time limit).
-- **Not done yet**, each tracked as an issue: publishing to PyPI (the packaging and release workflow are ready; the PyPI project still has to be set up). The VM restart hook has re-applied shaping across a real libvirt restart; measuring the delay on the new device after that restart is still to do.
+- **Not done yet**, each tracked as an issue:
+  - Publishing to PyPI: the packaging and release workflow are ready; the PyPI project still has to be set up ([#29](https://github.com/chrisnock-personal/wanshape/issues/29)).
+  - The VM restart hook has re-applied shaping across a real libvirt restart; measuring the delay on the new device after that restart is still to do ([#28](https://github.com/chrisnock-personal/wanshape/issues/28)).
+  - A container that restarts loses its shaping, because its network namespace goes away; VMs can be re-shaped automatically, containers can't yet ([#27](https://github.com/chrisnock-personal/wanshape/issues/27)).
+  - VMs on libvirt's user-mode (passt) networking have no host device to shape; `apply-host --ports` is the workaround today ([#30](https://github.com/chrisnock-personal/wanshape/issues/30)).
 
 Source and documentation: [github.com/chrisnock-personal/wanshape](https://github.com/chrisnock-personal/wanshape).
