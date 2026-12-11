@@ -177,7 +177,7 @@ A second CallRoost, in its own network namespace, applies loss, delay and jitter
 
 ## One command to check the fixture
 
-`roost selftest` checks that CallRoost itself is still right before anyone trusts a test against it. Every scenario must load and every IVR must render, and the IVR maps and fault-number outcomes must still match the pinned answers; a one-word change to a prompt fails by name. It then places the live calls: every number's outcome, the call records, and the recording and SIPREC faults. A quick profile skips the slowest numbers, a full one places every call, and `--fresh` starts from empty call data while keeping passwords and certificates.
+`roost selftest` checks that CallRoost itself is still right before anyone trusts a test against it. Every scenario must load and every IVR must render, and the IVR maps and fault-number outcomes must still match the pinned answers; a one-word change to a prompt fails by name. It then places the live calls: every number's outcome, the call records, and the recording and SIPREC faults. A quick profile skips the slowest numbers, a full one places every call, and `--fresh` starts from empty call data while keeping passwords and certificates. The live groups run one after another so their calls don't collide; on the lab PC, without a recorder, the quick profile took about 3 minutes and the full one about 10. `--require-live` fails the run when every live group had to skip, so a test suite can't be fooled by a self-test that never placed a call.
 
 `roost verify` works the other way round: it takes the calls another tool made since a given time and checks each one against its expected records, naming any difference, unexpected number or missing recording. It places no calls.
 
