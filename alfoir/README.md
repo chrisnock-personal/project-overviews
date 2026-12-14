@@ -162,9 +162,9 @@ Not every fix should run on its own. Each rule's recovery is **Auto**, **Suggest
 
 ![Incidents: one open, one recovered](images/27-incidents.png)
 
-![An incident's page: the alert, the fix, its check and the result](images/28-incident-detail.png)
+![An incident's page: the alert, the AI's brief, the approved fix, its check and the result](images/28-incident-detail.png)
 
-*A demo rule on the home PC: it watches a spool folder through an agent on the same PC and needs a person to approve each fix. The first incident's fix was approved, cleared the spool, and 30 seconds later its check passed, so the incident closed as recovered. The note about an edit in the last 10 minutes is one of the guardrails above, written on the timeline. The second incident is waiting for approval.*
+*A demo rule on the home PC: it watches a spool folder through an agent on the same PC and needs a person to approve each fix. The AI wrote a brief and proposed the clean-up; once it was approved, the fix cleared the spool and 30 seconds later its check passed, so the incident closed as recovered. Above the timeline, Alfoir has noticed this is the ninth time and offers to draft a lasting fix.*
 
 **Heartbeat monitors** work the other way round, for jobs Alfoir doesn't run itself: a backup script or a cron job pings a URL when it finishes, and Alfoir raises an alarm when the ping doesn't come.
 
@@ -197,6 +197,10 @@ The **Co-pilot**, a chat panel on every page, answers questions about your own r
 ![The Co-pilot on the dashboard, answering from the instance's own alarms](images/29-copilot.png)
 
 *The Co-pilot with the same local model, asked which alarms are breaching and why. It read the alarm feed ("read: alarms") and named the spool rule and the failed check behind it. A small model still trips on some questions: asked why a named run failed, it first said there were no failed runs, because of a bug in how it was told to search runs, since fixed.*
+
+![An incident's AI brief, with a proposed fix waiting for approval](images/30-incident-brief-proposal.png)
+
+*The same local model on a fresh incident: it read the incident's alert, runs and notes, proposed the spool clean-up from the fixes allowed for that target, and waited. Approve runs it, Edit swaps it for another allowed fix, and Reject records why and runs nothing. Its wording is still loose: it calls the alerting check a fix that failed.*
 
 ---
 
@@ -243,4 +247,4 @@ One container with PostgreSQL, the Node.js backend and the web UI behind nginx, 
 
 ## Status
 
-Alfoir is under active development. Recovery incidents, the Co-pilot and AI memory are new (December 2026). They have been checked by their test suites and against a real database, and incidents and the Co-pilot have now also run on the home PC's instance with a local model; that run found two bugs, both since fixed. A unit-test suite runs with every change, regression tests run catalog checks against real containers, and the catalog's scripts are checked against real systems before they ship. Everything in this overview was captured from one running instance on a home PC, checking public websites, badssl.com's deliberately broken sites and its own host from the PC and a laptop over a day, except where a caption says a demo instance: Telemetry, Statistics, the status page, the per-region chart and the test call's attachments, from one with weeks of history.
+Alfoir is under active development. Recovery incidents, the Co-pilot and AI memory are new (December 2026). They have been checked by their test suites and against a real database, and they have now also run on the home PC's instance with a local model: the AI's brief and proposed fix, approving it (the incident recovered), rejecting it (nothing ran), a fix started by hand, and Co-pilot answers about incidents. Those runs found bugs, among them a guardrail that counted fix runs as edits and an error on recurring incidents' pages, all since fixed. One path hasn't run live yet, a fix whose check fails, which retries and then escalates; the test suites cover it. A unit-test suite runs with every change, regression tests run catalog checks against real containers, and the catalog's scripts are checked against real systems before they ship. Everything in this overview was captured from one running instance on a home PC, checking public websites, badssl.com's deliberately broken sites and its own host from the PC and a laptop over a day, except where a caption says a demo instance: Telemetry, Statistics, the status page, the per-region chart and the test call's attachments, from one with weeks of history.
