@@ -160,6 +160,12 @@ Not every fix should run on its own. Each rule's recovery is **Auto**, **Suggest
 
 ![The rule behind it, with its remediation](images/17-remediation-rule.png)
 
+![Incidents: one open, one recovered](images/27-incidents.png)
+
+![An incident's page: the alert, the fix, its check and the result](images/28-incident-detail.png)
+
+*A demo rule on the home PC: it watches a spool folder through an agent on the same PC and needs a person to approve each fix. The first incident's fix was approved, cleared the spool, and 30 seconds later its check passed, so the incident closed as recovered. The note about an edit in the last 10 minutes is one of the guardrails above, written on the timeline. The second incident is waiting for approval.*
+
 **Heartbeat monitors** work the other way round, for jobs Alfoir doesn't run itself: a backup script or a cron job pings a URL when it finishes, and Alfoir raises an alarm when the ping doesn't come.
 
 ![A heartbeat monitor gone overdue](images/18-heartbeat.png)
@@ -187,6 +193,10 @@ The **Co-pilot**, a chat panel on every page, answers questions about your own r
 ![A failure explained by a local model](images/20-ai-explain.png)
 
 *qwen2.5:7b on the same PC's GPU, explaining why the check failed for wrong.host.badssl.com: the certificate is valid but for a different name (verify code 62). Earlier, on a run that timed out, it blamed the network, so the output it explains always sits right below.*
+
+![The Co-pilot on the dashboard, answering from the instance's own alarms](images/29-copilot.png)
+
+*The Co-pilot with the same local model, asked which alarms are breaching and why. It read the alarm feed ("read: alarms") and named the spool rule and the failed check behind it. A small model still trips on some questions: asked why a named run failed, it first said there were no failed runs, because of a bug in how it was told to search runs, since fixed.*
 
 ---
 
@@ -233,4 +243,4 @@ One container with PostgreSQL, the Node.js backend and the web UI behind nginx, 
 
 ## Status
 
-Alfoir is under active development. Recovery incidents, the Co-pilot and AI memory are new (December 2026) and have been checked by their test suites and against a real database, not yet on a live instance with a real model. A unit-test suite runs with every change, regression tests run catalog checks against real containers, and the catalog's scripts are checked against real systems before they ship. Everything in this overview was captured from one running instance on a home PC, checking public websites, badssl.com's deliberately broken sites and its own host from the PC and a laptop over a day, except where a caption says a demo instance: Telemetry, Statistics, the status page, the per-region chart and the test call's attachments, from one with weeks of history.
+Alfoir is under active development. Recovery incidents, the Co-pilot and AI memory are new (December 2026). They have been checked by their test suites and against a real database, and incidents and the Co-pilot have now also run on the home PC's instance with a local model; that run found two bugs, both since fixed. A unit-test suite runs with every change, regression tests run catalog checks against real containers, and the catalog's scripts are checked against real systems before they ship. Everything in this overview was captured from one running instance on a home PC, checking public websites, badssl.com's deliberately broken sites and its own host from the PC and a laptop over a day, except where a caption says a demo instance: Telemetry, Statistics, the status page, the per-region chart and the test call's attachments, from one with weeks of history.
