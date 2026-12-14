@@ -196,7 +196,7 @@ The **Co-pilot**, a chat panel on every page, answers questions about your own r
 
 ![The Co-pilot on the dashboard, answering from the instance's own alarms](images/29-copilot.png)
 
-*The Co-pilot with the same local model, asked which alarms are breaching and why. It read the alarm feed ("read: alarms") and named the spool rule and the failed check behind it. A small model still trips on some questions: asked why a named run failed, it first said there were no failed runs, because of a bug in how it was told to search runs, now being fixed.*
+*The Co-pilot with the same local model, asked which alarms are breaching and why. It read the alarm feed ("read: alarms") and named the spool rule and the failed check behind it. A small model still trips on some questions: asked why a named run failed, it first said there were no failed runs, because of a bug in how it was told to search runs, since fixed.*
 
 ---
 
@@ -243,4 +243,4 @@ One container with PostgreSQL, the Node.js backend and the web UI behind nginx, 
 
 ## Status
 
-Alfoir is under active development. Recovery incidents, the Co-pilot and AI memory are new (December 2026). They have been checked by their test suites and against a real database, and incidents and the Co-pilot have now also run on the home PC's instance with a local model; that run found two bugs, which are being fixed. A unit-test suite runs with every change, regression tests run catalog checks against real containers, and the catalog's scripts are checked against real systems before they ship. Everything in this overview was captured from one running instance on a home PC, checking public websites, badssl.com's deliberately broken sites and its own host from the PC and a laptop over a day, except where a caption says a demo instance: Telemetry, Statistics, the status page, the per-region chart and the test call's attachments, from one with weeks of history.
+Alfoir is under active development. Recovery incidents, the Co-pilot and AI memory are new (December 2026). They have been checked by their test suites and against a real database, and incidents and the Co-pilot have now also run on the home PC's instance with a local model; that run found two bugs, both since fixed. A unit-test suite runs with every change, regression tests run catalog checks against real containers, and the catalog's scripts are checked against real systems before they ship. Everything in this overview was captured from one running instance on a home PC, checking public websites, badssl.com's deliberately broken sites and its own host from the PC and a laptop over a day, except where a caption says a demo instance: Telemetry, Statistics, the status page, the per-region chart and the test call's attachments, from one with weeks of history.
