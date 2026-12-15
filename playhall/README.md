@@ -294,7 +294,7 @@ The three remaining phases, in order:
 Alongside them, in no fixed order:
 
 - **New kinds of game**
-  - **Our own family and hidden-role games,** beyond takes on known ones. Three are designed on paper so far: a co-operative game of keepers saving ships in a storm, a hidden-role train robbery for five to ten, and a quick push-your-luck picnic game. Their names and last rule details are still being settled.
+  - **Our own family and hidden-role games,** beyond takes on known ones. Three are designed on paper so far: Gull Point Keepers, a co-operative game of keepers saving ships in a storm; The Night Train, a hidden-role train robbery for five to ten; and Bank the Basket, a quick push-your-luck picnic game. Their rules are written up; none is built or play-tested yet.
   - **Realm Duel in full:** the 30-creature pool, a draft mode where players take turns picking creatures from a shared pool, and abilities that help a team mate in Realm Battle.
 - **Playing with others**
   - **Tournaments, further:** tournaments for games of three or more.
