@@ -285,14 +285,17 @@ Playhall is planned in five phases. Two are done, three are still to come, and a
 
 The three remaining phases, in order:
 
-1. **Phase 3: OpenBOR rooms.** The server runs the open-source OpenBOR engine for beat-'em-ups and streams the game into the room, and up to four players control it from their browsers with a gamepad or keyboard. Playhall supplies neither the engine nor any games: an admin installs the engine from its official releases, and players import their own games. *Started:* a first trial runs the engine on a virtual screen, sets all four players' controls, and captures its picture and its own sound (not the microphone), leaving nothing running when it stops. Streaming that into a room is next.
+1. **Phase 3: OpenBOR rooms.** The server runs the open-source OpenBOR engine for beat-'em-ups and streams the game into the room, and up to four players control it from their browsers with a gamepad or keyboard. Playhall supplies neither the engine nor any games: an admin installs the engine from its official releases, and players import their own games. *Under way:* the server runs the engine on a virtual screen, sets all four players' controls, and streams its picture and its own sound (not the microphone) into the room's table, where players see it in place of a board. It's off unless the admin turns it on. In a test with four players, a button press showed up on screen in about a tenth of a second (0.12 s typically, never more than 0.16 s, measured on one machine with no network in between). Several rooms can run games at once without their sound mixing, and nothing is left running when a game stops. Still to come: playing a real game from start to finish, and stopping the game's first moment of sound from playing on the server's own speakers.
+
+   <p><img src="images/48-openbor-room.png" width="70%" alt="The OpenBOR engine's own start menu streamed onto the table of a demo chess room, with no game loaded yet, and Priya (demo data) in the first seat"></p>
+
 2. **Phase 4: share a game from your own PC.** A host runs any local-multiplayer game on their own computer; Playhall streams it to the room and friends play it remotely with their own controllers, which appear on the host's PC as ordinary game controllers.
 3. **Phase 5: games from anyone.** A plug-in kit so other people's web games can run in a room, plus a faster, smoother version of sharing a game from your PC.
 
 Alongside them, in no fixed order:
 
 - **New kinds of game**
-  - **Our own family and hidden-role games,** beyond takes on known ones. Three are designed on paper so far: a co-operative game of keepers saving ships in a storm, a hidden-role train robbery for five to ten, and a quick push-your-luck picnic game. Their names and last rule details are still being settled.
+  - **Our own family and hidden-role games,** beyond takes on known ones. Three are designed on paper so far: Gull Point Keepers, a co-operative game of keepers saving ships in a storm; The Night Train, a hidden-role train robbery for five to ten; and Bank the Basket, a quick push-your-luck picnic game. Their rules are written up; none is built or play-tested yet.
   - **Realm Duel in full:** the 30-creature pool, a draft mode where players take turns picking creatures from a shared pool, and abilities that help a team mate in Realm Battle.
 - **Playing with others**
   - **Tournaments, further:** tournaments for games of three or more.
