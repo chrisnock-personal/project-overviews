@@ -208,7 +208,7 @@ The board always gets the space. Everything around it (the top bar, the players,
 
 On a phone the board takes the full width and everything else stacks beneath it. There's a light theme too, which follows your system unless you pick one.
 
-Everyone has a **Settings** page. Ahead of voice and video, it's where you choose your microphone, speakers and camera if you have more than one of any, and check them before a game: a level meter that moves as you speak, a test sound through the speakers you picked, and a preview of your camera. Each computer or phone remembers its own choice. You can change your password there too.
+Everyone has a **Settings** page. Ahead of voice and video, it's where you choose your microphone, speakers and camera if you have more than one of any, and check them before a game: a level meter that moves as you speak, a test sound through the speakers you picked, and a preview of your camera. Each computer or phone remembers its own choice. You can change your password there too, which signs you out on your other devices.
 
 Whoever runs Playhall gets a separate **platform settings** page, for things that apply to everyone: whether people can sign up or join as guests, whether voice, video and transcripts are allowed, the defaults for new rooms, the HTTPS certificate, other admins, and closing any room. A fresh install comes with an admin account whose password has to be changed at its first sign-in, before anything else opens.
 
@@ -278,25 +278,24 @@ Playhall is planned in five phases. Two are done, three are still to come, and a
 - **Phase 1: the games.** Nine games on one shared kit of boards, pieces, cards, chips and dice: chess, checkers, Four in a Row, Snakes and Ladders, Ludo, Sea Battle, Blackjack, Colour Clash and Texas Hold'em.
 - **Phase 2: voice and video, and any board game.** Voice, video and transcripts in every room, split between the players and the people watching the same way as the chat, and the camera table for real board games.
 - **New games since then:** Letterworks, Realm Duel, Manor Mystery, Ship2Shore, Who Dat?, Hearts, Poophead, Spades, Thirty-One, Gin Rummy, Bingo, Chinese checkers, Roulette, Craps, Bridge, Realm Battle, the party games Clue Words, What Am I? and Fill the Blank, Bounty Board, Landgrab, and Pong, the first real-time game.
+- **Every platform:** voice and video work in Chrome, Firefox and Safari, on desktop and phone (a family uses it daily on iPhones), and the server has instructions for Windows and macOS as well as Linux.
 - **Since then, for every game:** animations and table sounds; computer players for every game (gentle, fair and strong in the strategic games and Pong), and AI players for Ship2Shore, Hold'em, Manor Mystery and the three party games; bigger tables (Hold'em for up to eight, Blackjack for up to seven); a room layout that gives the board more space during a game; and the leaderboard podium.
 
 ### Still to do
 
 The three remaining phases, in order:
 
-1. **Phase 3: OpenBOR rooms.** The server runs the open-source OpenBOR engine for beat-'em-ups and streams the game into the room, and up to four players control it from their browsers with a gamepad or keyboard. Playhall supplies neither the engine nor any games: an admin installs the engine from its official releases, and players import their own games.
+1. **Phase 3: OpenBOR rooms.** The server runs the open-source OpenBOR engine for beat-'em-ups and streams the game into the room, and up to four players control it from their browsers with a gamepad or keyboard. Playhall supplies neither the engine nor any games: an admin installs the engine from its official releases, and players import their own games. *Started:* a first trial runs the engine on a virtual screen, sets all four players' controls, and captures its picture and its own sound (not the microphone), leaving nothing running when it stops. Streaming that into a room is next.
 2. **Phase 4: share a game from your own PC.** A host runs any local-multiplayer game on their own computer; Playhall streams it to the room and friends play it remotely with their own controllers, which appear on the host's PC as ordinary game controllers.
 3. **Phase 5: games from anyone.** A plug-in kit so other people's web games can run in a room, plus a faster, smoother version of sharing a game from your PC.
 
 Alongside them, in no fixed order:
 
 - **New kinds of game**
-  - **Our own family and hidden-role games,** beyond takes on known ones.
+  - **Our own family and hidden-role games,** beyond takes on known ones. Three are designed on paper so far: a co-operative game of keepers saving ships in a storm, a hidden-role train robbery for five to ten, and a quick push-your-luck picnic game. Their names and last rule details are still being settled.
   - **Realm Duel in full:** the 30-creature pool, a draft mode where players take turns picking creatures from a shared pool, and abilities that help a team mate in Realm Battle.
 - **Playing with others**
   - **Tournaments, further:** tournaments for games of three or more.
-- **Running it**
-  - **Every platform:** voice and video in Safari, and instructions for running the server on Windows and macOS as well as Linux.
 
 ---
 
@@ -306,6 +305,6 @@ Playhall is a Node.js server with a Postgres database, packaged as two container
 
 ## Status
 
-Early: phases 1 and 2 of five are done, and Playhall runs on a home network, where a family plays it and reports what goes wrong; it isn't public yet. CI runs on every push: over 300 unit tests of the game rules, the room logic and the scoring, including hundreds of random games (Hold'em checking no chips are ever created or lost, Realm Duel and Manor Mystery checking nobody sees hidden cards); an end-to-end test that plays games of chess and Letterworks over the real WebSocket and checks the results, stats and private rooms; a browser test in Chromium, Firefox and WebKit that plays on the real board on desktop and phone and checks the device settings with a fake microphone and camera; loading and removing the demo data; and building and starting the container image, then running the end-to-end test against it over HTTPS and two browsers talking to each other through the media server. A security review in November 2026 found nothing serious; its findings are fixed: no default admin password (a random one is printed once to the log), admin rights by name only for accounts that already exist, security headers on every response, and tighter proxying of the media server.
+Early: phases 1 and 2 of five are done, and Playhall runs on a home network, where a family plays it and reports what goes wrong; it isn't public yet. CI runs on every push: over 600 unit tests of the game rules, the room logic and the scoring, including hundreds of random games (Hold'em checking no chips are ever created or lost, Realm Duel and Manor Mystery checking nobody sees hidden cards); an end-to-end test that plays games of chess and Letterworks over the real WebSocket and checks the results, stats and private rooms; a browser test in Chromium, Firefox and WebKit that plays on the real board on desktop and phone and checks the device settings with a fake microphone and camera; loading and removing the demo data; and building and starting the container image, then running the end-to-end test against it over HTTPS, and voice, video and the camera table between two browsers through the media server, in Chromium, Firefox and WebKit (Safari's engine). A security review in November 2026 found nothing serious; its findings are fixed: no default admin password (a random one is printed once to the log), admin rights by name only for accounts that already exist, security headers on every response, and tighter proxying of the media server.
 
 Source: [github.com/chrisnock-personal/playhall](https://github.com/chrisnock-personal/playhall)
