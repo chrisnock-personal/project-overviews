@@ -126,7 +126,11 @@ It also tests what real callers do to a bot: it times every answer, talks over t
 
 ![A voicebot test against a bot that was talked over and coughed at](images/09-voicebot-test.png)
 
-*A scripted caller against a stand-in bot: six turns, answers in 1.2 s on average. It said goodbye as expected, but kept talking for 1.0 s after the caller interrupted it, so the 150 ms check failed.*
+*CallRaven's own voice agent under test. It talked through a cough (good), but kept talking for 5.5 s after the caller interrupted, lost the account number said over it, and once took 32.7 s to answer.*
+
+![The same voicebot test screen in the dark theme, against a stand-in bot](images/09-voicebot-test-dark.png)
+
+*The dark theme, against a stand-in bot: six turns, answers in 1.2 s on average. It said goodbye as expected, but kept talking for 1.0 s after the caller interrupted it, so the 150 ms check failed.*
 
 ![One scripted scenario compared on a clean line, café noise, burst loss with jitter, and a narrowband codec](images/10-compare-lines.png)
 
@@ -138,9 +142,13 @@ CallRaven can also **be** the voicebot: give it a role and it answers calls and 
 
 How does the PBX cope with 50 calls at once? CallRaven places them, from a block of extensions so the PBX sees 50 phones, and measures every call's setup time and quality. It can also be the carrier at the far end of a trunk and answer whatever the PBX sends it, or have 50 phones register at once, as after a power cut, and time the registrar.
 
-![A load run: 20 calls at once to an echo test, all answered](images/11-load-calls.png)
+![A load run: 20 calls from 10 extensions, all answered](images/11-load-calls.png)
 
-*20 calls at once to an echo test: all 20 answered, none failed, MOS 4.37 (p5).*
+*20 calls from 10 extensions to a FreePBX echo test, 10 at once: all answered, setup p95 32 ms, no loss, MOS 4.37. A registration run on the same extensions registered all 10 in 17 ms (p95), refreshed and unregistered them.*
+
+![A load run in the dark theme: 20 calls at once to an echo test, all answered](images/11-load-calls-dark.png)
+
+*The dark theme: 20 calls at once to an echo test, all 20 answered, none failed, MOS 4.37 (p5).*
 
 All three modes were later run at a larger size against a FreePBX 17 virtual machine: 50 of 50 phones registered (p95 8 ms) and refreshed, 77 of 77 calls answered with 20 at once (setup p95 18 ms, MOS 4.37), and 40 of 40 calls from the PBX answered. That run found and fixed a false "wrong password": a duplicated 401 challenge is now treated as the retransmission it is.
 
@@ -172,10 +180,16 @@ The same web UI works on a phone. Below tablet width it becomes one column: regi
   <img src="images/m1-dialer.png" width="190" alt="The dialer on a phone">
   <img src="images/m2-call.png" width="190" alt="A call in progress on a phone, with live quality figures">
   <img src="images/m3-test-run.png" width="190" alt="A test plan run on a phone">
-  <img src="images/m4-history.png" width="190" alt="The call history on a phone">
+  <img src="images/m4-history-dark.png" width="190" alt="The call history on a phone, in the dark theme">
 </p>
 
 *The dialer, a call in progress with its quality figures, a test plan run, and the call history, at 390 px wide.*
+
+<p>
+  <img src="images/m4-history.png" width="190" alt="A call's details in the history on a phone, in the light theme">
+</p>
+
+*One call's details in the light theme: codec, packets, loss, jitter, MOS both ways, round trip and signalling times.*
 
 ---
 
