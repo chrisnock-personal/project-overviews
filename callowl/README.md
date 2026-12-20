@@ -247,7 +247,7 @@ A set of containers under Docker Compose or Podman: an nginx front end that serv
 
 ## Status
 
-CallOwl is a working platform at version 0.2.0, well past a prototype in its security and recovery features, but not yet audited for production. It runs on a single PostgreSQL node, and statistics are computed when asked for, not pre-aggregated, so very large stores are untested. About 90 automated tests run in CI, the backend's against a real PostgreSQL, alongside type checks and builds on both sides.
+CallOwl is a working platform at version 0.2.0, well past a prototype in its security and recovery features, but not yet audited for production. It runs on a single PostgreSQL node, and statistics are computed when asked for, not pre-aggregated, so very large stores are untested. About 90 automated tests run in CI, the backend's against a real PostgreSQL, alongside type checks and builds on both sides. Custom collection scripts, off unless switched on, run as a separate user without the platform's secrets, and the metrics page needs a token.
 
 ### About the data
 

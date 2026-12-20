@@ -116,5 +116,6 @@ An early but working tool, built in November 2026 and used on real calls.
 
 - **Tests:** over 320 unit tests, plus end-to-end tests that measure real round trips with and without shaping: rootless Podman containers (bridge, pasta, user-namespace variants, pods), rootful Docker containers, host ports in a private network namespace, a KVM virtual machine, and the live CallRaven calls above. GitHub Actions runs all of them on every change; they also pass on Fedora and under WSL2, where VM mode was run on real libvirt VMs (tap and macvtap, VM to VM, a restart, the time limit).
 - **Released:** version 0.5.0 is on [PyPI](https://pypi.org/project/wanshape/), published by GitHub Actions straight from a version tag, with no stored password or token.
+- **For AI agents:** the repo includes a skill that teaches a coding agent to run a test safely: dry run, time limit, check, clear.
 
 Source and documentation: [github.com/chrisnock-personal/wanshape](https://github.com/chrisnock-personal/wanshape).
