@@ -158,9 +158,9 @@ Everything above runs through the API, and one request, `POST /api/runs`, starts
 
 AI is optional and off until you turn it on. When it's on, it explains a failed call in plain English from its signalling and measurements, judges checks by meaning ("the bot confirmed the new address"), plays the caller in voicebot tests, plays the bot as the voice agent, and writes report summaries and trend notes. It works with Claude or a model you run yourself (Ollama and the like), so call data can stay on your network; what it says is checked against the data, and a number it makes up is caught.
 
-![A failed call's details with the AI's explanation of it](images/12-ai-explain.png)
+![A finished call's details in the history, with an AI explanation panel below them](images/12-ai-explain.png)
 
-*A call to a number with no route, explained by a 7B model running on the same machine. It reads the signalling correctly (the challenge, the early media, a 503 with Q.850 cause 34) though it overstates how far the call got: smaller models do, which is why every quote and number is checked.*
+*Where the explanation appears: under a call's details in the history, with the model's name and the time it answered. The text in this picture comes from a stand-in model with a fixed reply, used to show the layout; it is not a real analysis of the call.*
 
 ---
 
