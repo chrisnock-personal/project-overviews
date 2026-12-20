@@ -38,4 +38,4 @@ One small Python service behind a web server such as nginx. It reads Proxmox thr
 
 ## Status
 
-Running at home since December 2026, on one Proxmox server. There is no sign-in yet, so it belongs on a trusted home network only, never on the internet.
+Running at home since December 2026, on one Proxmox server. It is meant for a home network, not the internet.
