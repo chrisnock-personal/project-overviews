@@ -35,7 +35,7 @@ Everything on this page comes from a real run. The company is fictional and the 
 
 *A live SIPREC session from CallRaven's SIPREC client, seconds after it started. It is already in the list, marked "Recording now", and linked to its call record by the `X-OpenCDR-CallId` header.*
 
-Encrypted media is decrypted as it arrives: SDES-SRTP with both AES-128 suites, with keys held only in memory and never written to disk or logs. Signalling can run over TLS, with client certificates if you want them.
+Encrypted media is decrypted as it arrives: SDES-SRTP with both AES-128 suites, with keys held only in memory and never written to disk or logs. Signalling can run over TLS, with client certificates if you want them. The recorder accepts audio only from the source it negotiated, and starts decrypting a stream only after a packet proves it belongs to the call.
 
 **After the call, from Asterisk.** A MixMonitor hook and a small push script send each recording when it ends, and keep it in a spool if CallNest is unreachable. Both legs of a call can be recorded separately, one per person, sharing an ID. For this page, a real Asterisk 20 recorded an internal call with both legs, and dialled the recorder in over SIP for a dictation line.
 
@@ -231,7 +231,7 @@ This is tamper-evident, not WORM storage. CallNest will show that something chan
 
 **Admins** also manage everything: users, rules, retention, legal hold and integrity. Machines use API keys with their own roles, and an ingest key can upload but can't list or play anything.
 
-Sign-in has lockouts and rate limits, passwords are stored hashed, and a strict password policy (at least 12 characters, not containing the username) is the default. An admin can replace the HTTPS certificate from the web UI; the pair is checked before it's swapped in. **Two-step sign-in** uses any authenticator app, with single-use recovery codes, and can be required for admins or everyone. The audit log records every search, read, play and download, under the person or key that did it, and each recording shows its own.
+Sign-in has lockouts and rate limits, repeated wrong passwords or codes on signed-in account pages are locked out too, replacing two-step sign-in needs the password and a current code, passwords are stored hashed, and a strict password policy (at least 12 characters, not containing the username) is the default. An admin can replace the HTTPS certificate from the web UI; the pair is checked before it's swapped in. **Two-step sign-in** uses any authenticator app, with single-use recovery codes, and can be required for admins or everyone. The audit log records every search, read, play and download, under the person or key that did it, and each recording shows its own.
 
 ![The second step of signing in: enter the 6-digit code from your authenticator app, or use a recovery code](images/22-two-step.png)
 
