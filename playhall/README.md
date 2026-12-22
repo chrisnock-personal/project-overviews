@@ -208,7 +208,7 @@ The board always gets the space. Everything around it (the top bar, the players,
 
 On a phone the board takes the full width and everything else stacks beneath it. There's a light theme too, which follows your system unless you pick one.
 
-Everyone has a **Settings** page. Ahead of voice and video, it's where you choose your microphone, speakers and camera if you have more than one of any, and check them before a game: a level meter that moves as you speak, a test sound through the speakers you picked, and a preview of your camera. Each computer or phone remembers its own choice. You can change your password there too, which signs you out on your other devices.
+Everyone has a **Settings** page. Ahead of voice and video, it's where you choose your microphone, speakers and camera if you have more than one of any, and check them before a game: a level meter that moves as you speak, a test sound through the speakers you picked, and a preview of your camera. Each computer or phone remembers its own choice. You can change your password there too, which signs you out on your other devices. Signing in has a **Keep me logged in** option, so a device you trust stays signed in.
 
 Whoever runs Playhall gets a separate **platform settings** page, for things that apply to everyone: whether people can sign up or join as guests, whether voice, video and transcripts are allowed, the defaults for new rooms, the HTTPS certificate, other admins, and closing any room. A fresh install comes with an admin account whose password has to be changed at its first sign-in, before anything else opens.
 
