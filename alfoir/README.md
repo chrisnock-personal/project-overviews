@@ -40,7 +40,7 @@ Scripts can be tagged, cloned, pinned to a version per automation, synced to a G
 
 ## A catalog of ready-made checks
 
-Most checks people need have been written before. The built-in catalog holds about 150 scripts and 25 flows, deployed with one click: HTTP, DNS, TLS and port checks; disk, memory, load, services and security baselines on Linux and Windows hosts; PostgreSQL, MySQL, SQL Server and MongoDB; Docker, Podman, Kubernetes and Proxmox; Kafka, Prometheus, Elasticsearch; Vault, Consul and Nomad; Azure, AWS, GCP, DigitalOcean and Hetzner monitoring; Jenkins, Terraform Cloud and Ansible AWX; mail and DNS servers; and phone-system tests through CallRaven. Almost all of it only looks; the few scripts that change things on purpose (clean-ups, backups, certificate renewal) are tagged as such and come with dry-run defaults and safety limits.
+Most checks people need have been written before. The built-in catalog holds about 150 scripts and 25 flows, deployed with one click: HTTP, DNS, TLS and port checks; disk, memory, load, services and security baselines on Linux and Windows hosts; PostgreSQL, MySQL, SQL Server and MongoDB; Docker, Podman, Kubernetes and Proxmox; Kafka, Prometheus, Elasticsearch; Vault, Consul and Nomad; Azure, AWS, GCP, DigitalOcean and Hetzner monitoring; Jenkins, Terraform Cloud and Ansible AWX; mail and DNS servers; phone-system tests through CallRaven, and a check that a phone system's SIP over TLS certificate is valid and not close to running out. Almost all of it only looks; the few scripts that change things on purpose (clean-ups, backups, certificate renewal) are tagged as such and come with dry-run defaults and safety limits.
 
 ![The built-in catalog](images/03-catalog.png)
 
