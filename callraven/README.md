@@ -201,5 +201,5 @@ One container (Docker or Podman), host networking, running as an ordinary user r
 
 ## Status
 
-CallRaven is under active development. Its own CI places real calls through Asterisk on every change: calls and transfers, codecs, SRTP, IPv6, PRACK, T.38, H.264 video, test plans, IVR maps, voicebot tests and load runs among them. Video calls send a prepared clip, record what comes back, and show the far end's picture during the call; smooth live playback in the browser could come later. Since the screenshots on this page were taken, the web UI has gained new light and dark themes and can follow the system setting.
+CallRaven is under active development. Its own CI places real calls through Asterisk on every change: calls and transfers, codecs, SRTP, IPv6, PRACK, T.38, H.264 video, test plans, IVR maps, voicebot tests and load runs among them. Video calls send a prepared clip, record what comes back, and show the far end's picture during the call; smooth live playback in the browser could come later. Calls handed to another person are now checked for audio both ways, and CallRaven refuses an incoming transfer request unless it is set up to follow it. Since the screenshots on this page were taken, the web UI has gained new light and dark themes and can follow the system setting.
 
