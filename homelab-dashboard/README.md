@@ -19,7 +19,7 @@ A small home lab soon has a dozen web pages to remember, one tool for the server
 | **Virtual machines and containers** | Start, restart and stop them, read and export container logs, see how fresh each VM's last backup is; LXC containers are listed but not changed; containers and certificates can be sorted, sections fold away, and Podman containers can be spread over several machines, and VMs over more than one Proxmox server |
 | **Backups and automations** | One tab for scheduled jobs, each shown as OK, Failed, Missed or Not checked |
 | **Services** | Read-only cards for Pi-hole, NZBGet, Sonarr and Radarr, Plex, Jellyfin, qBittorrent, Calibre, Music Assistant and internet speed, side by side, each with refresh and hide buttons; some draw a trend line of speed, downloads or library size over time, which you can switch off |
-| **Linux machines** | A read-only report card for machines that are not virtual machines, read over SSH |
+| **Linux machines** | A read-only report card for machines that are not virtual machines, read over SSH, with trend lines of processor and memory use over the last day |
 | **Alerts** | An optional push message, through ntfy, when a service stops answering and when it comes back, with a 30-day history and a strip naming what is not answering |
 | **What changed** | A short list of what stopped, started or failed since your last visit |
 | **Action log** | Who did what, when, and how it ended |
