@@ -14,7 +14,7 @@ Phone systems can export their call records, but the files are hard to read. One
 |---|---|
 | **Many calls** | A report on the whole export: how calls ended, and when they came in |
 | **One call** | The same call step by step, from the first ring to the hang-up |
-| **Phone systems** | Asterisk, FreePBX, FreeSWITCH and Cisco Unified CM files are recognised from their contents; any other CSV works once its columns are matched |
+| **Phone systems** | Asterisk, FreePBX, FreeSWITCH and Cisco Unified CM files are recognised from their contents; any other CSV works once its columns are matched. Cisco fields follow Cisco's call record guide, and a missing end time is worked out from the start and length, and labelled as worked out |
 | **Web page or command line** | The same analysis in both |
 | **Take it with you** | A printable report, JSON, or [Open CDR](../open-cdr/README.md) records to load into [CallOwl](../callowl/README.md) |
 | **Private** | No database, accounts or history, and no calls to other services |

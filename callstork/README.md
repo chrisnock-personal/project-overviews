@@ -19,7 +19,7 @@ A phone system with more than one PBX still has one front door: the carrier send
 | **Failover** | On no answer, 5xx or a network error, try the next PBX, but never once the caller has heard ringing |
 | **Timers** | 2 s to hear anything from a PBX, 8 s per call to start ringing, then as long as it rings |
 | **The awkward cases** | CANCEL at every stage, ACK absorption, retransmissions, late answers, in-dialog requests, restarts with calls up |
-| **Web page** | An optional page showing the running config, pool health and the last 50 calls with a ladder for each, where config edits can be checked and applied without dropping calls |
+| **Web page** | An optional page showing the running config, pool health and the last 50 calls with a ladder for each, where config edits can be checked and applied without dropping calls, and a number can be tried against the rules without placing a call (viewers see the digits masked) |
 | **Tested** | 28 wire scenarios in two Record-Route modes, and real calls to FreePBX 17 / Asterisk 22 |
 
 CallStork started as a Kamailio 6.1 reference configuration, a YAML contract and a test harness. The standalone program, in Go on the `sipgo` library, now runs the same wire scenarios and is being built out (Phase 1).
