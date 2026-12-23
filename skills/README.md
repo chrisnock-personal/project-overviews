@@ -14,11 +14,17 @@ An assistant often knows the theory but skips steps, guesses, or changes things 
 | Clean squash merge | Merging a GitHub pull request only when its checks pass, with a clean commit message |
 | Local CI run | Running a repository's automated checks on your own machine when GitHub Actions is unavailable, and saying what could not be run |
 | Safe Linux patching | What updates a server needs, whether it needs a restart, and how to apply them with a way back |
+| Caller ID check | Whether the signature that vouches for a caller's number is sound, and if it could explain a spam label |
+| Voice network readiness | Whether a network is ready for IP phones, checked from packet captures and router or firewall settings |
+| Phone network basics | Summarising a call log, working out subnets and tidying phone numbers into one format |
+| Phone system certificates | Certificates that have expired, carry the wrong name or were renewed but not put into use |
+| Container problem finder | Why a self-hosted app in Docker or Podman will not start or cannot be reached |
+| Firewall rule review | Rules that never apply, rules that allow everything and sensitive ports left open |
 
 ## How they're built
 
 - Scripts need nothing beyond Python's standard library or bash and the usual system tools.
-- Diagnosis comes first: the network probe and the patch report only read, and recommend changes rather than making them.
+- Diagnosis comes first: the checks and reports only read, and recommend changes rather than making them.
 - The scripts have tests that run offline.
 
 ## Get them
