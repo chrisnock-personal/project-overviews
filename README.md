@@ -5,6 +5,7 @@ Overviews of my projects: what each one is for, what it does, and how it looks i
 | Project | What it is | Repo |
 |---|---|---|
 | [Aggre/Gator](aggre-gator/README.md) | An event aggregator: groups related events from HTTP and SNMP sources by key, follows each group from first event to last, and flags the ones that never finish | [Public](https://github.com/chrisnock-personal/eventagg) |
+| [Agent skills](skills/README.md) | Ready-made instructions for AI assistants: SIP/VoIP call troubleshooting, network MTU faults, clean GitHub merges, local CI runs and safe Linux patching | [Public](https://github.com/chrisnock-personal/skills) |
 | [Alfoir](alfoir/README.md) | A platform for running checks and scripts on a schedule, from the server or agents, with results, telemetry, alerts and a status page; tests websites, hosts, APIs and, with CallRaven, phone systems | Private |
 | [Branchwarden](branchwarden/README.md) | Watches the pull requests and branches across a GitHub organisation or account: each person's My work, what each PR is waiting on, stale and left-behind branches, reviewers requested by hand or automatically, review metrics, a weekly MVP board, and reminders in Teams or Slack | [Public](https://github.com/chrisnock-personal/branchwarden) |
 | [CallMagpie](callmagpie/README.md) | A one-shot call record analyser: give it one call or a whole export from a phone system and read what happened, step by step or as a report, with nothing kept | Private |
