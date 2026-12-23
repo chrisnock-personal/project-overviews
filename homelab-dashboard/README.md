@@ -18,18 +18,18 @@ A small home lab soon has a dozen web pages to remember, one tool for the server
 | **Infrastructure** | A Proxmox server's processor, memory, disks and storage, with over-time charts, an estimate of when storage will be full, warning levels you can change and a strip at the top for what needs attention |
 | **Virtual machines and containers** | Start, restart and stop them, read and export container logs, see how fresh each VM's last backup is; LXC containers are listed but not changed; containers and certificates can be sorted, sections fold away, and Podman containers can be spread over several machines, and VMs over more than one Proxmox server |
 | **Backups and automations** | One tab for scheduled jobs, each shown as OK, Failed, Missed or Not checked |
-| **Services** | Read-only cards for Pi-hole, NZBGet, Sonarr and Radarr, Plex, Jellyfin, qBittorrent, Calibre, Music Assistant and internet speed, side by side, each with refresh and hide buttons |
+| **Services** | Read-only cards for Pi-hole, NZBGet, Sonarr and Radarr, Plex, Jellyfin, qBittorrent, Calibre, Music Assistant and internet speed, side by side, each with refresh and hide buttons; some draw a trend line of speed, downloads or library size over time |
 | **Linux machines** | A read-only report card for machines that are not virtual machines, read over SSH |
 | **Alerts** | An optional push message, through ntfy, when a service stops answering and when it comes back, with a 30-day history and a strip naming what is not answering |
 | **What changed** | A short list of what stopped, started or failed since your last visit |
 | **Action log** | Who did what, when, and how it ended |
 | **Search** | Ctrl K (Cmd K on a Mac) finds virtual machines, containers, disks, storage, bookmarks and smart home devices |
-| **Smart home** | A card per room from Home Assistant: temperatures, lights, heating, air conditioning, speakers and TVs |
+| **Smart home** | A card per room from Home Assistant: temperatures, lights, heating, air conditioning, speakers and TVs; heating and air conditioning show as dials |
 | **Sign-in** | Infrastructure and Settings need a signed-in person, with an optional Stay logged in |
 | **Family** | Sign in with a PIN; a shared calendar with a month grid and day panel, and a chores list |
 | **Clean-up** | A read-only list of old or unused images, volumes and containers across machines |
 | **Certificates and errors** | Shows when each certificate runs out and when one changes; every error comes with the likely cause and one fix |
-| **Settings** | For an admin: edit, reorder, back up and restore bookmarks, change non-secret settings with checks and a reset, and set the tokens and passwords each service needs |
+| **Settings** | For an admin: edit, reorder, back up and restore bookmarks, change non-secret settings with checks and a reset, and set the tokens and passwords each service needs; some service addresses are suggested from your bookmarks |
 
 ---
 
@@ -44,6 +44,8 @@ Each source loads by itself. If one machine stops answering, the rest of the pag
 A job is only shown as OK when a result has actually been read. Virtual machine backups are read from Proxmox; other jobs report through a small status file that something on the network writes about once an hour. A job that is missing from the file, or a file that has gone stale, shows as **Not checked**.
 
 ![The Backups and automations tab, with one failed job and two not checked](images/02-backups.png)
+
+![The Services tab: download, internet speed, Sonarr and Radarr and library cards with trend lines](images/03-services.png)
 
 ---
 
