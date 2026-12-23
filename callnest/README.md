@@ -65,6 +65,8 @@ Search by recorded user, by anyone on the call, by call ID, Asterisk linked ID o
 
 ---
 
+**Saved searches** keep a set of filters under a name, to run again later. They are private unless shared with a user group.
+
 ## Listen, and see what was lost
 
 The player shows one waveform per party. On stereo recordings, **Listen to** plays one person in both ears. Gaps are drawn on the timeline and named: striped amber for an intentional pause, such as during a card payment, and red for audio that went missing.
@@ -80,6 +82,8 @@ The player shows one waveform per party. On stereo recordings, **Listen to** pla
 A recording is never quietly incomplete. Its status says `partial`, the detail page shows why, and the event timeline records everything that happened to it: when it started, how it was correlated, what was redacted, and what changed afterwards. Every file is listed with its SHA-256.
 
 ---
+
+A reviewer can work through calls from the keyboard: play and pause, skip, switch speaker, move to the next call and mark it reviewed. Press **?** for the list.
 
 ## Transcripts, without the sensitive parts
 
@@ -179,6 +183,8 @@ The same records answer the question every recorder has to answer: **was everyth
 
 *Four calls that should have been recorded and weren't, and one recording that stopped after 40 seconds of a 5 minute 43 second call. A sixth was acknowledged with a reason, and a call marked "do not record" was correctly left alone.*
 
+Missed recordings can also be grouped by person, extension or phone system, and a tile counts those still open from the last 7 days.
+
 Reading is built for either side being offline. The read position only moves after a successful read, and a regular re-read of recent history catches records that arrive late.
 
 ---
@@ -208,6 +214,8 @@ Each recording's identity, times and every file's SHA-256 go into a manifest, an
 - **Signing:** each manifest is signed (Ed25519) with a key that is never in the database, so someone who can write to the database can't rebuild a chain that passes.
 - **Timestamping:** the newest manifest is timestamped by an external RFC 3161 authority, which proves the chain existed in that form at that time. Tokens can be exported and checked with plain `openssl`, with no CallNest involved. This run used DigiCert's service.
 - **Encryption at rest:** each recording has its own key, wrapped under a master key, in AES-256-GCM chunks so the player can still seek.
+
+**Evidence seal.** A sealed recording can be exported as one file of proof and checked with a small offline tool that never contacts CallNest. It says what passed, what failed and what it cannot prove.
 
 To test it for this page, one recording's end time was changed directly in the database, behind CallNest's back. The next verify named the recording and the problem:
 
@@ -252,6 +260,10 @@ The UI is built on the REST API under `/api/rec/v1`, described by an OpenAPI 3.1
 ## How it runs
 
 Six containers under Podman or Docker Compose on one Linux host: the web UI behind nginx, the API, a worker, the SIP recorder, PostgreSQL, and a SeaweedFS S3 store for media that has no route to the outside, so audio can only be fetched through the API and every access is logged. Transcription and a local AI model are optional and can be shared with other services on the same machine. With this run's data in place, everything but the object store fitted in about 250 MB of memory.
+
+---
+
+An admin **Config checks** panel gives plain warnings about risky settings, such as an empty list of allowed SIPREC sources.
 
 ---
 

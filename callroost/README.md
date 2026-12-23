@@ -185,7 +185,7 @@ A second CallRoost, in its own network namespace, applies loss, delay and jitter
 
 ## How it runs
 
-One container: Asterisk 20, the YAML compiler, an HTTP API and the web UI on port 8160, and SQLite for the call log. The API and UI are HTTPS only: CallRoost makes a self-signed certificate on first start, and you can upload your own on its Certificate page, which the server switches to without a restart. It uses host networking, with its own SIP and RTP ports so it can share a machine with CallRaven. Everything the UI shows is in the API, documented in OpenAPI, behind an API key with a read-only variant. People sign in to the web page with their own username and password, as an admin or with look-only access; scripts keep using the API keys.
+One container: Asterisk 20, the YAML compiler, an HTTP API and the web UI on port 8160, and SQLite for the call log. The API and UI are HTTPS only: CallRoost makes a self-signed certificate on first start, and you can upload your own on its Certificate page, which the server switches to without a restart. It uses host networking, with its own SIP and RTP ports so it can share a machine with CallRaven. Everything the UI shows is in the API, documented in OpenAPI, behind an API key with a read-only variant. People sign in to the web page with their own username and password, as an admin or with look-only access; scripts keep using the API keys. An admin sets up the links to CallNest, the SIPREC recorder and CallOwl on a **Settings** page, with a connection test for each; saved keys are never shown again.
 
 ---
 

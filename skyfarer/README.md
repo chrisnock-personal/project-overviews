@@ -37,7 +37,7 @@ The useful part of this project is the difference between the feeds. Treating th
 | **DigitalOcean, Linode, Cloudflare, Scaleway** | Statuspage JSON API: incidents and scheduled maintenance | One stable ID; the region is in the affected components (`LON1`, `fr-par-1`, `Newark - (EWR)`) | Status `resolved` or `postmortem`, or `completed` for maintenance |
 | **OVHcloud** | Statuspage RSS history feed | One ID for the incident's whole life | The status word on the newest update: Resolved, Completed or Postmortem |
 | **Hetzner** | Atom feed of current and upcoming notices | The notice's ID, without the update counter Hetzner adds to it | The newest update says Resolved or Completed, or the notice leaves the feed |
-| **AWS** | One RSS feed per region | Every update is a separate entry, so entries in a region belong to the open incident until one resolves it | `[RESOLVED]` or "Service is operating normally" in the title |
+| **AWS** | One RSS feed per region | Every update is a separate entry, so entries are matched by region and by the words naming what is affected, and an incident with no update for 7 days is closed | `[RESOLVED]` or "Service is operating normally" in the title |
 | **Azure** | RSS feed of events in progress | Titles get reworded, so any change counts as an update to the open incident in that region | A title starting "Mitigated" or "Resolved", or the event leaving the feed |
 | **Google Cloud** | Structured `incidents.json` | One stable ID | The incident has an end time |
 
@@ -229,6 +229,6 @@ Some limits to know about:
 - **Keep the secret key.** Stored keys and passwords can't be decrypted without it; a lost key means entering them again.
 - **Most channels haven't met the real services yet.** Jira Service Management has run against a real site; ServiceNow, Freshdesk, PagerDuty, Pushover and Teams have only been tested against stand-ins. A ServiceNow close code must be one the instance accepts, and older instances use different ones.
 - **Azure hasn't been tried on a live event.** Its feed has been empty whenever it was checked, so Azure handling is built from its published history and tested with scripted entries.
-- **Events in the same region can merge.** AWS and Azure give no event ID in their feeds, so two separate events open in one region at the same time share one incident, one ticket and one alert.
+- **Events in the same region can merge.** AWS and Azure give no event ID in their feeds. Azure events open in one region at the same time share one incident, one ticket and one alert; AWS events are told apart by their wording, which can be wrong.
 - **Vultr isn't covered.** Its status page refuses automated requests.
 - **An SNMP trap has no acknowledgement.** `sent` means it left the host, not that a receiver got it.

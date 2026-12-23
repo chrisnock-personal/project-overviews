@@ -40,6 +40,8 @@ Scripts can be tagged, cloned, pinned to a version per automation, synced to a G
 
 ## A catalog of ready-made checks
 
+The newest addition, **Path MTU Check**, finds the largest packet that reaches a target and says how bigger ones fail.
+
 Most checks people need have been written before. The built-in catalog holds about 150 scripts and 25 flows, deployed with one click: HTTP, DNS, TLS and port checks; disk, memory, load, services and security baselines on Linux and Windows hosts; PostgreSQL, MySQL, SQL Server and MongoDB; Docker, Podman, Kubernetes and Proxmox; Kafka, Prometheus, Elasticsearch; Vault, Consul and Nomad; Azure, AWS, GCP, DigitalOcean and Hetzner monitoring; Jenkins, Terraform Cloud and Ansible AWX; mail and DNS servers; phone-system tests through CallRaven, and a check that a phone system's SIP over TLS certificate is valid and not close to running out. Almost all of it only looks; the few scripts that change things on purpose (clean-ups, backups, certificate renewal) are tagged as such and come with dry-run defaults and safety limits.
 
 ![The built-in catalog](images/03-catalog.png)
@@ -61,6 +63,8 @@ A flow runs scripts one after another against the same target, and each step say
 ## Know what you're checking
 
 Targets are what the checks run against: a server, a website, an API, a device, a phone extension. They sit in groups, and an automation can run against a whole group at once; switching a group off skips all of its targets, and a target being worked on can be put in a maintenance window so it's skipped without alerting. Targets can be added by hand, imported from JSON, or kept in step with an external API by a **target source** on a schedule.
+
+Each target also has a **Knowledge** view: its current details, the notes saved about it, and a form to teach the assistant a fact or a known pitfall.
 
 **Discovery** goes further: a source can run a script on an agent that looks at the host itself and reports what it finds. Nothing becomes a target automatically. Findings wait in a review queue to be added or dismissed, and a dismissed one stays dismissed. With AI turned on, **Suggested Checks** picks the catalog checks worth deploying for each finding, each with a Deploy button, or one that adds the target and opens a new automation with both filled in.
 
