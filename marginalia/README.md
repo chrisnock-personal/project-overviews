@@ -144,7 +144,7 @@ For people who don't use a terminal, Marginalia is also built as a desktop app w
 
 ## Status
 
-An early prototype (version 0.1.0, November 2026), built for one person at a time: one GitHub identity per server. 58 automated tests cover comment anchoring, the `comments.json` format, image path rewriting, Markdown table preservation, the export, the publish file list, conflict detection, OAuth, new files and both git providers, alongside a TypeScript type check; CI runs them, the web build and the desktop build on every change. Everything on this page was checked by running it against the demo repository, publishing to a real git remote and reading back the commits it made.
+An early prototype (version 0.1.0, November 2026), built for one person at a time: one GitHub identity per server. More than 50 automated tests cover comment anchoring, the `comments.json` format, image path rewriting, Markdown table preservation, the export, the publish file list, conflict detection, OAuth, new files and both git providers, alongside a TypeScript type check; CI runs them, the web build and the desktop build on every change. Everything on this page was checked by running it against the demo repository, publishing to a real git remote and reading back the commits it made.
 
 Known gaps:
 - Comments are not posted as GitHub review comments; they stay in `comments.json`.

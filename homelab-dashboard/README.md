@@ -18,9 +18,10 @@ A small home lab soon has a dozen web pages to remember, one tool for the server
 | **Infrastructure** | A Proxmox server's processor, memory, disks and storage, with over-time charts, an estimate of when storage will be full, warning levels you can change and a strip at the top for what needs attention |
 | **Virtual machines and containers** | Start, restart and stop them, read and export container logs, see how fresh each VM's last backup is; LXC containers are listed but not changed; containers and certificates can be sorted, sections fold away, and Podman containers can be spread over several machines, and VMs over more than one Proxmox server |
 | **Backups and automations** | One tab for scheduled jobs, each shown as OK, Failed, Missed or Not checked |
-| **Services** | Read-only cards for Pi-hole, NZBGet, Sonarr and Radarr, Plex, Jellyfin, qBittorrent, Calibre, Music Assistant and internet speed, side by side, each with refresh and hide buttons; some draw a trend line of speed, downloads or library size over time, which you can switch off |
-| **Linux machines** | A read-only report card for machines that are not virtual machines, read over SSH, with trend lines of processor and memory use over the last day |
-| **Alerts** | An optional push message, through ntfy, when a service stops answering and when it comes back, with a 30-day history and a strip naming what is not answering |
+| **Services** | Read-only cards for Pi-hole, NZBGet, Sonarr and Radarr, Plex, Jellyfin, qBittorrent, Calibre, Music Assistant, Speedtest Tracker and internet speed, side by side, each with refresh and hide buttons; some draw a trend line of speed, downloads or library size over time, which you can switch off; an optional log of internet outages over 30 days; and a read-only check that two or more Pi-holes answer and agree |
+| **Linux machines** | A read-only report card for machines that are not virtual machines, read over SSH, with trend lines of processor and memory use over the last day; an admin can send a wake packet to one that is not answering |
+| **Host health** | A read-only health report copied from a monitoring machine, shown on the Infrastructure tab to signed-in people |
+| **Alerts** | An optional push message, through ntfy, when a service stops answering and when it comes back, with a 30-day history and a strip naming what is not answering; an optional once-a-day summary by ntfy of certificates ending, storage filling and services down, in your time zone |
 | **What changed** | A short list of what stopped, started or failed since your last visit |
 | **Action log** | Who did what, when, and how it ended |
 | **Search** | Ctrl K (Cmd K on a Mac) finds virtual machines, containers, disks, storage, bookmarks and smart home devices |
@@ -29,7 +30,7 @@ A small home lab soon has a dozen web pages to remember, one tool for the server
 | **Family** | Sign in with a PIN; a shared calendar with a month grid and day panel, and a chores list |
 | **Clean-up** | A read-only list of old or unused images, volumes and containers across machines |
 | **Certificates and errors** | Shows when each certificate runs out and when one changes; every error comes with the likely cause and one fix |
-| **Settings** | For an admin: edit, reorder, back up and restore bookmarks, change non-secret settings with checks and a reset, and set the tokens and passwords each service needs; some service addresses are suggested from your bookmarks |
+| **Settings** | For an admin: edit, reorder, back up and restore bookmarks, and people, chores, calendar and smart home data (leaving out secrets), change non-secret settings with checks and a reset, and set the tokens and passwords each service needs; some service addresses are suggested from your bookmarks |
 
 ---
 

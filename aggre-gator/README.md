@@ -155,6 +155,6 @@ One container holds PostgreSQL 16, the Node.js/Express backend and nginx serving
 
 ## Status
 
-A working prototype. The backend has 110 automated tests (Vitest, against a real PostgreSQL) covering the ingest engine, tenancy isolation and row-level security route by route, SNMP routing, partitioning, authentication, auditing, metrics, and backup and restore, and CI runs lint, type checks, builds, the tests, dependency audits and a container build with a health-check smoke test.
+A working prototype. The backend has more than 100 automated tests (Vitest, against a real PostgreSQL) covering the ingest engine, tenancy isolation and row-level security route by route, SNMP routing, partitioning, authentication, auditing, metrics, and backup and restore, and CI runs lint, type checks, builds, the tests, dependency audits and a container build with a health-check smoke test.
 
 The screenshots come from a run on 3 November 2026: about 6,000 backdated groups over 30 days for two organisations, then 30 minutes of live HTTP traffic and SNMP traps from four simulated devices.

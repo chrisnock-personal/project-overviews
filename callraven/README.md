@@ -39,7 +39,7 @@ It also gets the awkward corners of SIP right, the ones that interop testing fin
 
 ### Video calls
 
-Video is optional and off until you turn it on. Upload any clip and CallRaven transcodes it once to H.264 (Constrained Baseline, 640x480 at 25 fps), the profile desk phones and PBXs expect. A call can then send that clip while it records whatever comes back. The Video Files list shows each clip's H.264 profile, size, frame rate and frame count, so you know exactly what you are offering.
+Video is optional and off until you turn it on. Upload any clip and CallRaven transcodes it once to H.264 (Constrained Baseline, 640x480 at 25 fps), the profile desk phones and PBXs expect. A call can then send that clip while it records whatever comes back. The Video Files list shows each clip's H.264 profile, size, frame rate and frame count, so you know exactly what you are offering. Two sample audio clips and a short test video come with it.
 
 During a call, the Video panel shows both directions: the clip going out, and a still of the far end's picture about once a second. If the incoming video stops, "No frames for N s" appears within about three seconds, and it clears as soon as frames return. A far end that hasn't sent a keyframe yet shows as waiting, not as frozen, so "the picture's frozen" stops being a guess. The stills are made from the newest keyframe on the box, never saved, and capped so a load test of many video calls can't swamp the machine.
 
