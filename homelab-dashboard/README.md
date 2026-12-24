@@ -34,6 +34,14 @@ A small home lab soon has a dozen web pages to remember, one tool for the server
 
 ---
 
+## One page of links
+
+![The Bookmarks tab: links in Home, Media and Infrastructure groups, each with an online check, and a list of background services](images/00-bookmarks.png)
+
+<img src="images/00-bookmarks-phone.png" alt="The Bookmarks tab on a phone" width="300">
+
+---
+
 ## Made to keep working
 
 Each source loads by itself. If one machine stops answering, the rest of the page still updates, and the last good figures stay on screen marked as old. Online checks run in the background, so opening the page never waits for them, and it takes two failures in a row before a service is shown as not answering.
