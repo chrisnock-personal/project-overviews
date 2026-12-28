@@ -280,7 +280,7 @@ Playhall is planned in five phases. Two are done, three are still to come, and a
 - **Phase 2: voice and video, and any board game.** Voice, video and transcripts in every room, split between the players and the people watching the same way as the chat, and the camera table for real board games.
 - **New games since then:** Letterworks, Realm Duel, Manor Mystery, Ship2Shore, Who Dat?, Hearts, Poophead, Spades, Thirty-One, Gin Rummy, Bingo, Chinese checkers, Roulette, Craps, Bridge, Realm Battle, the party games Clue Words, What Am I? and Fill the Blank, Bounty Board, Landgrab, and Pong, the first real-time game.
 - **Every platform:** voice and video work in Chrome, Firefox and Safari, on desktop and phone (a family uses it daily on iPhones), and the server has instructions for Windows and macOS as well as Linux.
-- **Since then, for every game:** animations and table sounds; computer players for every game (gentle, fair and strong in the strategic games and Pong), and AI players for Ship2Shore, Hold'em, Manor Mystery and the three party games; bigger tables (Hold'em for up to eight, Blackjack for up to seven); a room layout that gives the board more space during a game; and the leaderboard podium.
+- **Since then, for every game:** animations and table sounds; computer players for every game (gentle, fair and strong in the strategic games and Paddle Duel), and AI players for Ship2Shore, Hold'em, Manor Mystery and the three party games; bigger tables (Hold'em for up to eight, Blackjack for up to seven); a room layout that gives the board more space during a game; and the leaderboard podium.
 
 ### Still to do
 
