@@ -21,7 +21,7 @@ Source code: [github.com/chrisnock-personal/fleetwright](https://github.com/chri
 | **Fleet view** | Totals across the fleet, groups and tags, a filterable host list built for thousands of hosts, and each host's pending updates and history |
 | **Installs** | Pick updates by hand, by kind, or all; roll them out in batches with a canary host first; stop after a set number of failures; reboot never, if needed, or always |
 | **Auto-install policies** | Install chosen kinds of update (security above a severity, kernel, bug fixes, enhancements) on a daily, weekly or monthly window, or critical security updates as soon as they appear, each with its own on/off switch |
-| **Booked installs** | One-off installs for a set window, optionally needing an admin's approval |
+| **Booked installs** | Installs for a set window: one-off, optionally needing an admin's approval, or repeating daily, weekly or monthly |
 | **Notifications** | Email, webhook or ntfy when a run fails, a host stays unreachable, a booking needs approval or a critical update appears, batched so an outage is one message |
 | **History** | Every run, every host's output, and every package version change, kept in PostgreSQL |
 | **Secure by default** | HTTPS from the first start, agents that check the server's certificate, pinned SSH host keys, encrypted keys, no default password, three roles and an audit log |
