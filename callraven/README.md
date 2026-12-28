@@ -19,7 +19,7 @@ CallRaven is for the people who build, run and change phone systems: PBXs, SIP t
 | **Every word transcribed** | Live and post-call transcription on the box (Whisper), split by who was speaking; recordings kept locally or sent to a SIP-REC recorder |
 | **Automated testing** | Test plans, IVR mapping with change detection, voicebot tests with a scripted or AI caller, load testing, scheduled runs with webhook or Slack alerts, sign-off reports |
 | **AI where it helps** | Plain-English explanations of failed calls, AI-judged checks, an AI caller and an AI voicebot, with Claude or a model you run yourself |
-| **Built to be driven** | A REST API and WebSockets for everything the UI does, an OpenAPI spec, and one call to run any test from CI and get a pass or fail |
+| **Built to be driven** | A REST API and WebSockets for everything the UI does, an OpenAPI spec, and one call to run any test from CI and get a pass or fail; registration and scheduled-run figures for Prometheus |
 
 It runs as one container, needs no audio hardware, and works headless.
 
