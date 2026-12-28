@@ -94,6 +94,8 @@ Every command takes several targets at once (`wanshape apply web api worker --pr
 
 Three newer commands are on the main branch (not yet in a PyPI release). `wanshape play` runs a timeline of profiles against one container, for example two minutes of `office` then thirty seconds of `bad-wifi`, and clears the shaping when it ends or is stopped. `wanshape measure` sends test packets to `wanshape echo` on the far side and compares the delay and loss it sees with a chosen profile. `wanshape run web --profile 3g -- pytest tests/` applies a profile, runs your command, clears the shaping even if it fails, and exits with its status.
 
+Also on the main branch, `wanshape view scenario.toml -o scenario.html` turns a scenario file into one self-contained web page you can open or share: a timeline with the gaps marked, each step's shaping, and a plain warning for steps that overlap or name an unknown profile. It is view only; to change the scenario, edit the file and run it again.
+
 Containers can keep their shaping across restarts: apply with `--persist` and run `wanshape follow` (for example as a small background service), and a restarted or recreated container gets the same settings back, but only if it still runs the same image. `wanshape status --watch` shows live packet and drop counters during a test, and `status --json` gives scripts and CI one stable document to check.
 
 ---
