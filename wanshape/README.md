@@ -92,6 +92,8 @@ VMs on libvirt's user-mode (passt) networking have no host device to shape. For 
 
 Every command takes several targets at once (`wanshape apply web api worker --profile 3g`). wanshape checks and plans all of them before it changes anything, so a typo in the third name doesn't leave the first two shaped, and if one fails part-way the others are undone too, unless you ask it to keep them. `--duration 10m` sets a timer that clears the shaping by itself, so a forgotten test doesn't leave a machine on a simulated satellite link overnight.
 
+Two newer commands are on the main branch (not yet in a PyPI release). `wanshape play` runs a timeline of profiles against one container, for example two minutes of `office` then thirty seconds of `bad-wifi`, and clears the shaping when it ends or is stopped. `wanshape measure` sends test packets to `wanshape echo` on the far side and compares the delay and loss it sees with a chosen profile.
+
 Containers can keep their shaping across restarts: apply with `--persist` and run `wanshape follow` (for example as a small background service), and a restarted or recreated container gets the same settings back, but only if it still runs the same image. `wanshape status --watch` shows live packet and drop counters during a test, and `status --json` gives scripts and CI one stable document to check.
 
 ---
