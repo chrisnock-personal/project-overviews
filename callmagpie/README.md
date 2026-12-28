@@ -14,6 +14,8 @@ Phone systems can export their call records, but the files are hard to read. One
 |---|---|
 | **Many calls** | A report on the whole export: how calls ended, and when they came in |
 | **Where the trouble is** | Inbound calls split by number dialled, queue and trunk (the line the call came in on), where the export names them: calls, not answered, typical wait and sound quality |
+| **Missed calls** | Callers with no later call, and missed calls in and out of your opening hours |
+| **Two periods** | What changed in missed calls, answer rate, waits and sound score |
 | **One call** | The same call step by step, from the first ring to the hang-up |
 | **Phone systems** | Asterisk, FreePBX, FreeSWITCH and Cisco Unified CM files are recognised from their contents; any other CSV works once its columns are matched. Cisco fields follow Cisco's call record guide, and a missing end time is worked out from the start and length, and labelled as worked out |
 | **Web page or command line** | The same analysis in both |
@@ -29,23 +31,39 @@ Phone systems can export their call records, but the files are hard to read. One
 3. **Confirm** the first few calls, the time zone and the settings.
 4. **Read the result**, and click a call to follow it step by step.
 
-![An unknown CSV: CallMagpie guesses the columns and marks two to check](images/02-match-columns.png)
+All names and numbers shown are made up.
 
-![The report for a whole export: how calls ended, busy hours, waiting, who answered, and every call](images/03-report.png)
+**Match the columns** of an unknown file. The guesses to check are marked.
 
-![One answered call, step by step from ringing to hang-up](images/04-call-step.png)
+![Matching the columns of an unknown CSV](images/02-match-columns.png)
 
-The column map for your own CSV can be downloaded and used again next time.
+**The report** for a whole export.
 
----
+![The report: how calls ended, busy hours and missed calls in and out of hours](images/03-report.png)
 
-## It says when it doesn't know
+**One call**, step by step.
 
-A file is recognised only when its contents fully match a known format. Otherwise CallMagpie says what it saw and asks, instead of guessing. Estimates are labelled and missing data is named: if an export doesn't record when a person answered, the result says so. Outside numbers and callers' names can be hidden in a report before it is shared.
+![One call where the caller gave up waiting](images/04-call-step.png)
 
-<img src="images/05-report-phone.png" width="300" alt="The report on a phone"> <img src="images/06-report-light.png" width="480" alt="The report in the light theme">
+**Missed calls in and out of opening hours.**
 
-The screenshots use the made-up sample files that come with CallMagpie.
+![Missed calls split into in hours and out of hours](images/05-opening-hours.png)
+
+**Missed callers with no later call.**
+
+![List of callers who were missed and never called back, with CSV export](images/06-missed-callers.png)
+
+**Two periods compared.**
+
+![What changed between two periods: missed calls, answer rate, waits and sound score](images/07-compare.png)
+
+**On a phone.**
+
+<img src="images/08-report-phone.png" width="300" alt="The report on a phone">
+
+**The dark theme.**
+
+<img src="images/09-report-dark.png" width="420" alt="The report in the dark theme"> <img src="images/10-compare-dark.png" width="420" alt="Comparing two periods in the dark theme">
 
 ---
 
