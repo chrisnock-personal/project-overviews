@@ -94,7 +94,17 @@ The five ships are drawn for Playhall: a carrier with its flight deck, a battles
 
 ![Colour Clash with three computer players: their card counts across the top, the draw pile and a Wild draw four in play (violet chosen), and Sam's hand of twelve with the one card that fits raised](images/19-colour-clash.png)
 
-**Hearts** is the classic trick-avoiding game for four: pass three cards, follow suit, and avoid taking hearts (a point each) and the queen of spades (13), unless you take every one of them and shoot the moon. **Poophead** is the shedding game many people know by a ruder name (it's also called Palace): three cards face down, three face up and three in hand, play equal or higher or pick up the pile, 2s reset it and 10s burn it, and the last player left holding cards is the Poophead. **Spades** is the partnership game for four: partners sit across, everyone bids the tricks they'll take (or nil, none at all), spades are always trumps, and the first pair to 500 wins; take too many extra tricks and the bags cost you 100. **Thirty-One** is for two to eight: three cards each, collect the highest total in one suit, knock when you're ahead, and the lowest hand loses one of three lives. **Gin Rummy** is for two: runs and sets are arranged for you, knock when your deadwood is 10 or less, and go gin for a bonus. All five have computer players, so one person can fill a table.
+**Hearts** is the classic trick-avoiding game for four: pass three cards, follow suit, and avoid taking hearts (a point each) and the queen of spades (13), unless you take every one of them and shoot the moon.
+
+**Poophead** is the shedding game many people know by a ruder name (it's also called Palace): three cards face down, three face up and three in hand, play equal or higher or pick up the pile, 2s reset it and 10s burn it, and the last player left holding cards is the Poophead.
+
+**Spades** is the partnership game for four: partners sit across, everyone bids the tricks they'll take (or nil, none at all), spades are always trumps, and the first pair to 500 wins; take too many extra tricks and the bags cost you 100.
+
+**Thirty-One** is for two to eight: three cards each, collect the highest total in one suit, knock when you're ahead, and the lowest hand loses one of three lives.
+
+**Gin Rummy** is for two: runs and sets are arranged for you, knock when your deadwood is 10 or less, and go gin for a bonus.
+
+All five have computer players, so one person can fill a table.
 
 <p>
 <img src="images/32-hearts.png" width="49%" alt="Hearts with three computer players: Ada has led the 8 of clubs and Bram, out of clubs, has dumped the queen of spades on it; Sam's hand of spades and hearts at the bottom, and everyone's points">
@@ -191,7 +201,13 @@ New to a game? **Learn by playing** (under each game's How to play in the lobby)
 
 ![A practice game of Four in a Row against Ada (gentle bot), with the coach in the corner: your turn, tap a column to drop your disc, and rule 1 of 9](images/47-learn.png)
 
-**AI players** go a step further, in Ship2Shore, Texas Hold'em, Manor Mystery and the three party games (Clue Words, What Am I? and Fill the Blank). If the platform's admin points Playhall at a language model on their own server (it was built against a small model, Llama 3.1 8B, on the same machine), the host can add an AI player as well as a bot. It makes the social moves itself (who to trust with the bridge, how to vote, who gets inspected or thrown to the sharks) and talks at the table, bluffing when that helps its side, while the computer player's rules make the moves that are pure arithmetic. If the model is slow or answers something that can't be played, the rules play that move instead, so a game never waits. Nothing is sent anywhere except the admin's own server. At Hold'em the model is told its cards, the board and roughly its chance of winning, then makes every bet and needles the table; in Manor Mystery it chooses what to suggest, which card to show when asked, and when to accuse, but only once it's certain.
+**AI players** go a step further, in Ship2Shore, Texas Hold'em, Manor Mystery and the three party games (Clue Words, What Am I? and Fill the Blank). If the platform's admin points Playhall at a language model on their own server (it was built against a small model, Llama 3.1 8B, on the same machine), the host can add an AI player as well as a bot.
+
+It makes the social moves itself (who to trust with the bridge, how to vote, who gets inspected or thrown to the sharks) and talks at the table, bluffing when that helps its side, while the computer player's rules make the moves that are pure arithmetic.
+
+If the model is slow or answers something that can't be played, the rules play that move instead, so a game never waits. Nothing is sent anywhere except the admin's own server.
+
+At Hold'em the model is told its cards, the board and roughly its chance of winning, then makes every bet and needles the table; in Manor Mystery it chooses what to suggest, which card to show when asked, and when to accuse, but only once it's certain.
 
 Ask a bot or an AI player in the table chat what orders it had on the bridge ("Ada, what did you have?", or "helmsman, what were the orders?") and it answers, as a person would, truthfully or not: a bot on the spies' side that passed over a Navy order claims it never had one, and an AI player decides for itself whether to bluff.
 
@@ -203,7 +219,11 @@ Ask a bot or an AI player in the table chat what orders it had on the bridge ("A
 
 ## A room that gets out of the way
 
-The board always gets the space. Everything around it (the top bar, the players, the watchers, the chat) can be expanded, shrunk or hidden on its own, and three layouts set them all at once: **Default**, **Focus** for when you're playing, and **Social** for when the conversation matters more. Your choice is remembered for each game. During a game, the players panel shrinks to avatars on its own (the game shows the players already) and opens again between games; on a laptop-sized window the chat shrinks to a rail of icons with unread counts until you open it. Clocks and whose turn it is stay visible however small the panels get, and when the turn changes a banner in the middle of the board says whose it is, with "Your turn" large in the highlight colour over a briefly dimmed board (it shows in the browser tab's title too, so you notice when the tab is in the background). If you switch it on in Settings, a browser notification also tells you when your turn starts while the tab is hidden.
+The board always gets the space. Everything around it (the top bar, the players, the watchers, the chat) can be expanded, shrunk or hidden on its own, and three layouts set them all at once: **Default**, **Focus** for when you're playing, and **Social** for when the conversation matters more. Your choice is remembered for each game.
+
+During a game, the players panel shrinks to avatars on its own (the game shows the players already) and opens again between games; on a laptop-sized window the chat shrinks to a rail of icons with unread counts until you open it.
+
+Clocks and whose turn it is stay visible however small the panels get, and when the turn changes a banner in the middle of the board says whose it is, with "Your turn" large in the highlight colour over a briefly dimmed board (it shows in the browser tab's title too, so you notice when the tab is in the background). If you switch it on in Settings, a browser notification also tells you when your turn starts while the tab is hidden.
 
 ![The same room in the Focus layout: a thin top bar, players as avatars, the chat shrunk to a rail of icons, and the board filling the screen](images/06-focus.png)
 
@@ -232,7 +252,13 @@ For younger players, an admin can put an account on a **progression ladder**. Th
 
 ## The host's rules
 
-The host sets how the room works and can change most of it at any time: whether anyone may take a free seat or only people the host seats, the after-game rule, the time control (between games), a **move timer** for the games with turns (15 seconds to 5 minutes a move; run out and you lose, or in a game for more players your roll is made for you), a **delay for watchers** (off unless the host wants it: watchers then see the board and the players' chat up to two minutes late, so nobody can feed a player moves), whether watchers may write at the table, whether guests may play, whether the room shows in the lobby, and whether its games count for the leaderboard. The host can also move a player to watching, remove someone from the room for good, hand the room to someone else, or close it. If a player's connection drops mid-game, they have a minute to come back (everyone sees the countdown); after that, a two-player game goes to their opponent, and in bigger games play carries on without them. Rooms tidy up after people too: someone who leaves between games gives up their seat after five minutes away, a host who has gone hands the room to someone still in it, and a room nobody has been in for an hour closes (its games and results stay).
+The host sets how the room works and can change most of it at any time: whether anyone may take a free seat or only people the host seats, the after-game rule, the time control (between games), a **move timer** for the games with turns (15 seconds to 5 minutes a move; run out and you lose, or in a game for more players your roll is made for you), a **delay for watchers** (off unless the host wants it: watchers then see the board and the players' chat up to two minutes late, so nobody can feed a player moves), whether watchers may write at the table, whether guests may play, whether the room shows in the lobby, and whether its games count for the leaderboard.
+
+The host can also move a player to watching, remove someone from the room for good, hand the room to someone else, or close it.
+
+If a player's connection drops mid-game, they have a minute to come back (everyone sees the countdown); after that, a two-player game goes to their opponent, and in bigger games play carries on without them.
+
+Rooms tidy up after people too: someone who leaves between games gives up their seat after five minutes away, a host who has gone hands the room to someone still in it, and a room nobody has been in for an hour closes (its games and results stay).
 
 ![The Room rules dialog: seats, the after-game rule, the delay for watchers, the move timer, and the switches for who reads and writes what](images/08-room-rules.png)
 
@@ -260,7 +286,11 @@ Finished games of chess, checkers and Four in a Row can be **replayed** move by 
 
 ### Tournaments
 
-Anyone with an account can run a **tournament** for a two-player game: a knockout (the top seeds get byes, and a drawn game is played again), a round robin where everyone plays everyone, or Swiss, where each round pairs players on the same score who haven't met. Players enter from the tournament's page, or from a link for an invite-only one. When the organiser starts it, Playhall seeds the players, opens a room for every game with both players already sitting down and the tournament's move timer, and puts a "Your game is ready" card in each player's lobby; Playhall also says so in the tab's title and, if the player allows it, with a browser notification. Results come straight from the games, and they count on the ordinary leaderboards too. Anyone not in their room by the deadline loses by forfeit if the other player is there, and the organiser can settle a match by hand, withdraw a player, or give everyone more time. The tournament's page shows each round with a link to every game, and the table, with a tie-break for players level on points.
+Anyone with an account can run a **tournament** for a two-player game: a knockout (the top seeds get byes, and a drawn game is played again), a round robin where everyone plays everyone, or Swiss, where each round pairs players on the same score who haven't met.
+
+Players enter from the tournament's page, or from a link for an invite-only one. When the organiser starts it, Playhall seeds the players, opens a room for every game with both players already sitting down and the tournament's move timer, and puts a "Your game is ready" card in each player's lobby; Playhall also says so in the tab's title and, if the player allows it, with a browser notification.
+
+Results come straight from the games, and they count on the ordinary leaderboards too. Anyone not in their room by the deadline loses by forfeit if the other player is there, and the organiser can settle a match by hand, withdraw a player, or give everyone more time. The tournament's page shows each round with a link to every game, and the table, with a tie-break for players level on points.
 
 ![A Four in a Row knockout: the semi-finals, one won 1-0 in a game and one settled by the organiser, the final between Lee and Priya with Watch and settle buttons, and who's still in](images/43-tournament.png)
 
@@ -286,7 +316,13 @@ Playhall is planned in five phases. Two are done, three are still to come, and a
 
 The three remaining phases, in order:
 
-1. **Phase 3: OpenBOR rooms.** The server runs the open-source OpenBOR engine for beat-'em-ups and streams the game into the room, and up to four players control it from their browsers with a gamepad or keyboard. Playhall supplies neither the engine nor any games: an admin installs the engine from its official releases, and players import their own games. *Under way:* the server runs the engine on a virtual screen, sets all four players' controls, and streams its picture and its own sound (not the microphone) into the room's table, where players see it in place of a board. It's off unless the admin turns it on. In a test with four players, a button press showed up on screen in about a tenth of a second (0.12 s typically, never more than 0.16 s, measured on one machine with no network in between). Several rooms can run games at once without their sound mixing, and nothing is left running when a game stops. Still to come: playing a real game from start to finish, and stopping the game's first moment of sound from playing on the server's own speakers. A limited helper that gives each game room its own container is written and tested against a stand-in, but the container has not been built or run yet.
+1. **Phase 3: OpenBOR rooms.** The server runs the open-source OpenBOR engine for beat-'em-ups and streams the game into the room, and up to four players control it from their browsers with a gamepad or keyboard. Playhall supplies neither the engine nor any games: an admin installs the engine from its official releases, and players import their own games.
+
+   *Under way:* the server runs the engine on a virtual screen, sets all four players' controls, and streams its picture and its own sound (not the microphone) into the room's table, where players see it in place of a board. It's off unless the admin turns it on. In a test with four players, a button press showed up on screen in about a tenth of a second (0.12 s typically, never more than 0.16 s, measured on one machine with no network in between).
+
+   Several rooms can run games at once without their sound mixing, and nothing is left running when a game stops.
+
+   Still to come: playing a real game from start to finish, and stopping the game's first moment of sound from playing on the server's own speakers. A limited helper that gives each game room its own container is written and tested against a stand-in, but the container has not been built or run yet.
 
    <p><img src="images/48-openbor-room.png" width="70%" alt="The OpenBOR engine's own start menu streamed onto the table of a demo chess room, with no game loaded yet, and Priya (demo data) in the first seat"></p>
 
@@ -309,6 +345,10 @@ Playhall is a Node.js server with a Postgres database, packaged as two container
 
 ## Status
 
-Early: phases 1 and 2 of five are done, and Playhall runs on a home network, where a family plays it and reports what goes wrong; it isn't public yet. CI runs on every push: over 600 unit tests of the game rules, the room logic and the scoring, including hundreds of random games (Hold'em checking no chips are ever created or lost, Realm Duel and Manor Mystery checking nobody sees hidden cards); an end-to-end test that plays games of chess and Letterworks over the real WebSocket and checks the results, stats and private rooms; a browser test in Chromium, Firefox and WebKit that plays on the real board on desktop and phone and checks the device settings with a fake microphone and camera; loading and removing the demo data; and building and starting the container image, then running the end-to-end test against it over HTTPS, and voice, video and the camera table between two browsers through the media server, in Chromium, Firefox and WebKit (Safari's engine). A security review in November 2026 found nothing serious; its findings are fixed: no default admin password (a random one is printed once to the log), admin rights by name only for accounts that already exist, security headers on every response, and tighter proxying of the media server.
+Early: phases 1 and 2 of five are done, and Playhall runs on a home network, where a family plays it and reports what goes wrong; it isn't public yet.
+
+CI runs on every push: over 600 unit tests of the game rules, the room logic and the scoring, including hundreds of random games (Hold'em checking no chips are ever created or lost, Realm Duel and Manor Mystery checking nobody sees hidden cards); an end-to-end test that plays games of chess and Letterworks over the real WebSocket and checks the results, stats and private rooms; a browser test in Chromium, Firefox and WebKit that plays on the real board on desktop and phone and checks the device settings with a fake microphone and camera; loading and removing the demo data; and building and starting the container image, then running the end-to-end test against it over HTTPS, and voice, video and the camera table between two browsers through the media server, in Chromium, Firefox and WebKit (Safari's engine).
+
+A security review in November 2026 found nothing serious; its findings are fixed: no default admin password (a random one is printed once to the log), admin rights by name only for accounts that already exist, security headers on every response, and tighter proxying of the media server.
 
 Source: [github.com/chrisnock-personal/playhall](https://github.com/chrisnock-personal/playhall)

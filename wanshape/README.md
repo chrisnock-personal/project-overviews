@@ -31,7 +31,13 @@ A profile describes the link in each direction: delay, jitter and its distributi
 
 ![wanshape listing its fourteen built-in profiles and expanding lte-congested](images/03-profiles.png)
 
-The built-ins run from `office` and `transatlantic` through `leo-satellite` (Starlink-style), `4g`, `lte-congested`, `wifi-roaming`, `dsl`, `3g` and `2g-edge` to geostationary `satellite`, plus graded VoIP conditions (`lossy-sip`, `voip-poor`, `voip-bad`) for checking how call quality falls off. Where published figures exist, the values come from them (Ookla's Starlink latency, a measured London-New York round trip, the ITU-T G.114 limits for voice), and every profile has been measured: what it does to an RTP-like stream is in the project's profile table. Your own go in `~/.config/wanshape/profiles.toml`, or you give the settings on the command line (`--delay 80ms --jitter 20ms --loss 2%`). A named profile and single settings can't be mixed, so a stray `--loss` is refused rather than quietly ignored. A profile also says whether jitter may reorder packets. On a real mobile link it does; for testing a VoIP jitter buffer you may want delay variation without reordering, and you can choose either.
+The built-ins run from `office` and `transatlantic` through `leo-satellite` (Starlink-style), `4g`, `lte-congested`, `wifi-roaming`, `dsl`, `3g` and `2g-edge` to geostationary `satellite`, plus graded VoIP conditions (`lossy-sip`, `voip-poor`, `voip-bad`) for checking how call quality falls off.
+
+Where published figures exist, the values come from them (Ookla's Starlink latency, a measured London-New York round trip, the ITU-T G.114 limits for voice), and every profile has been measured: what it does to an RTP-like stream is in the project's profile table.
+
+Your own go in `~/.config/wanshape/profiles.toml`, or you give the settings on the command line (`--delay 80ms --jitter 20ms --loss 2%`). A named profile and single settings can't be mixed, so a stray `--loss` is refused rather than quietly ignored.
+
+A profile also says whether jitter may reorder packets. On a real mobile link it does; for testing a VoIP jitter buffer you may want delay variation without reordering, and you can choose either.
 
 Measuring the profiles also caught a trap: netem's simple "correlated loss" setting drops almost nothing on current kernels (asked for 3%, it dropped 0.03%), so wanshape doesn't offer it and uses the loss model that measures correctly.
 
