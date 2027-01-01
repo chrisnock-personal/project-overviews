@@ -70,7 +70,7 @@ Since that run, the community string is treated as the password it is in SNMPv2c
 
 ## Following a group
 
-Open any group to see its whole life: the key and where it came from, when it started and ended, how long it took, the policy conditions that applied, and every raw event in order, each with its full body. A timeline view lays the events out to scale between the first and the last. A group can be exported as JSON or CSV.
+Open any group to see its whole life: the key and where it came from, when it started and ended, how long it took, the policy conditions that applied, and every raw event in order, each with its full body. A timeline view lays the events out to scale between the first and the last. A group can be exported as JSON or CSV. Editors and admins can hide a group and restore it later.
 
 ![A completed phone call: seven raw events from call.invite to call.ended over 1 minute 33 seconds, with the call.media event's body open showing jitter and packet loss](images/02-group-detail.png)
 
