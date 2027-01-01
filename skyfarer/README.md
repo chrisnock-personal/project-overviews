@@ -20,7 +20,7 @@ Source code: [github.com/chrisnock-personal/skyfarer](https://github.com/chrisno
 | **Filtering** | By region, using each provider's own names (`me-central-1`, `LON1`, `fr-par`, `FSN1`, `LHR`), and optionally by keyword |
 | **Incidents and maintenance** | Faults and planned work are told apart, so maintenance is recorded without paging anyone |
 | **Tickets** | Zendesk, ServiceNow, Jira Service Management or Freshdesk: one ticket per incident with the provider, region, link and timeline, a note for each update the provider posts, and pending (Zendesk) or resolved (ServiceNow, Jira, Freshdesk) when the incident ends |
-| **Alerts** | Pushover, PagerDuty, Microsoft Teams, SNMP traps and any number of outbound webhooks, in any combination, with or without tickets; old events and planned maintenance don't interrupt anyone |
+| **Alerts** | Pushover, PagerDuty, Microsoft Teams, email, SNMP traps and any number of outbound webhooks, in any combination, with or without tickets; old events and planned maintenance don't interrupt anyone |
 | **Failure handling** | Each channel fails and retries alone through a delivery queue; an unreadable feed closes nothing and shows on the dashboard |
 | **Dashboard** | Web view, dark by default with a light theme: provider and channel health, incidents, search, filters, and logs of every notification and poll |
 | **Settings and access** | Providers, regions, channels and keys are edited in the browser by admins and applied from the next poll; viewers see the dashboard only; keys are encrypted and never shown again; every change is logged |
@@ -53,6 +53,8 @@ Azure and Hetzner only list what is happening now, so an event can end by disapp
 
 ## Choosing what you see
 
+Beyond the nine cloud providers, a built-in catalogue of other status feeds can be added on the Providers page.
+
 **Regions** come first, using each provider's own names. Codes match as whole words, so OVH's `GRA` finds `[GRA]` and `GRA11` but not the "gra" in "upgrade", Scaleway's `fr-par` also matches `fr-par-1`, and `NBG1` is not `NBG10`. On the Statuspage providers, regions are matched against the components an incident affects and its title, not its text, which tends to list every product the provider has. Azure names match exactly, so `West US` isn't `West US 2`. Every provider also takes `*` for everything it publishes.
 
 Some notices name no region at all: a Hetzner advisory about a firmware flaw, or maintenance "on all of our core routers". Hetzner's categories, such as `Network`, can be watched like a region to catch those.
@@ -62,6 +64,8 @@ Some notices name no region at all: a Hetzner advisory about a firmware flaw, or
 ---
 
 ## Incidents and maintenance
+
+**Quiet hours** and provider mutes pause alerts while tickets are still recorded. Scheduled maintenance is also available as a read-only calendar feed with its own link, which can be revoked.
 
 Each incident is shown with its state, provider, region, the provider's latest words on it, and how long it has lasted. Live incidents come first, then maintenance under way, then upcoming work with the soonest first, then everything that's over.
 
@@ -90,6 +94,7 @@ Every five minutes by default, Skyfarer reads each provider's feed and compares 
 | **PagerDuty** | An Events API v2 alert, which clears itself when the incident ends |
 | **Pushover** | A push message to a phone, with a link to the status page; emergency priority repeats until someone acknowledges it |
 | **Microsoft Teams** | An Adaptive Card posted to a channel through a Workflows webhook |
+| **Email** | One message per event to every recipient, over an encrypted connection with the certificate checked |
 | **SNMP traps** | A v2c trap to each receiver, with a MIB file so they decode by name |
 | **Webhooks** | As many as you need, each a request to its own URL, as a JSON document or a body of your own, optionally signed |
 

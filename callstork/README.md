@@ -85,6 +85,8 @@ Every CI run compares the program's SIP messages with the Kamailio reference for
 
 ## A web page for the running proxy
 
+Applied configurations are saved as versions, which can be compared and rolled back. Prometheus metrics are available from an optional endpoint, off by default.
+
 CallStork can serve a small web page, off unless it's started with `--web-listen`. It shows what the running proxy is doing: its listeners, peers, rules in order, each pool's members with their health and call counts, and its carrier registrations. Passwords are never shown, only the name of the environment variable each one is read from.
 
 Below that are the last 50 calls that matched a rule, newest first, with each PBX tried and what it did. Selecting a call's ID draws its ladder: every SIP message between the caller, CallStork and the PBXs, timed from the INVITE.

@@ -135,6 +135,8 @@ CallNest, with no differences.
 
 A scenario can also record every answered call over SIPREC, not just these six. When an agent comes to talk to the caller, whether from a queue, a transfer or a conference, the client adds them to the session with a metadata update mid-call, and CallRoost predicts each session's length, participants and updates. With every call on the contact-centre scenario recorded this way, all 61 matched CallNest on 15 November. An earlier run had one call 3 s late, an attended transfer. The cause turned out not to be the recording at all: two callers reached the same queue within a second and the second waited behind the first, which a real PBX's queue settings can do too. CallRoost's queues now offer every waiting caller at once, so the answer stays predictable.
 
+CallRoost can also act as a Cisco phone's built-in bridge, sending a recorder two streams with a known expected result. This is emulated from Cisco's published trace and has not been compared with a real Cisco system.
+
 ![7823: the call, its CDR, and what CallNest should hold: linked by the metadata, with a correlation conflict](images/12-siprec-fault.png)
 
 *7823 sends two different call IDs, one in the metadata and one in a header. CallNest should link the recording by the metadata and record the conflict.* This gives CallNest a second, independent SIPREC source beside CallRaven.
@@ -180,6 +182,8 @@ A second CallRoost, in its own network namespace, applies loss, delay and jitter
 `roost selftest` checks that CallRoost itself is still right before anyone trusts a test against it. Every scenario must load and every IVR must render, and the IVR maps and fault-number outcomes must still match the pinned answers; a one-word change to a prompt fails by name. It then places the live calls: every number's outcome, the call records, and the recording and SIPREC faults. A quick profile skips the slowest numbers, a full one places every call, and `--fresh` starts from empty call data while keeping passwords and certificates. The live groups run one after another so their calls don't collide; on the lab PC, without a recorder, the quick profile took about 3 minutes and the full one about 10. `--require-live` fails the run when every live group had to skip, so a test suite can't be fooled by a self-test that never placed a call.
 
 `roost verify` works the other way round: it takes the calls another tool made since a given time and checks each one against its expected records, naming any difference, unexpected number or missing recording. It places no calls.
+
+The web page can run the self-test and the record and recording checks from its overview. Sample packet captures with a known fault and an answer file can be made for testing analysis tools.
 
 ---
 

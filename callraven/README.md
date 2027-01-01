@@ -77,6 +77,8 @@ While a call is up, CallRaven shows its codec, packets, loss, jitter and round-t
 
 **Listen** plays the call in the browser, both sides. Every call can be recorded, locally or to a SIP-REC compliance recorder, and transcribed as it happens and again afterwards, by a Whisper model running on the box (or a GPU server you point it at): the far end and CallRaven's own audio on separate channels, so the transcript says who said what.
 
+A call's evidence can be downloaded as one zip: the SIP ladder, the packet capture with credentials and media keys masked, the recording, transcript and measurements.
+
 ![The live transcript during a call](images/05-live-transcript.png)
 
 ---
@@ -123,6 +125,8 @@ Give CallRaven the number of an IVR and it maps the whole menu tree on its own: 
 Contact centres are replacing keypad menus with voicebots you talk to. CallRaven tests them by holding a real spoken conversation: a scripted caller, or one played by AI from a goal and a few facts, speaking in a synthesised voice. It listens to each reply, answers when the bot stops, and grades what the bot said.
 
 It also tests what real callers do to a bot: it times every answer, talks over the bot to see whether it stops, coughs to see whether it doesn't, and puts it on a bad line: café noise, packet loss, jitter, a narrowband codec. **Compare lines** runs one scenario on a clean line and on bad ones, and tells you whether a failure was the line or the bot.
+
+It also checks the handoff to a person. Where the phone system bridges the call, the person must say a one-word passphrase that the bot never hears.
 
 ![A voicebot test against a bot that was talked over and coughed at](images/09-voicebot-test.png)
 

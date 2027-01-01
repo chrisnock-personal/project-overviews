@@ -1,6 +1,6 @@
 # Playhall
 
-**Game rooms for friends: a host opens a room, some people play, and everyone else pulls up a chair and watches.** It runs in the browser, with thirty-one games, from chess and Hearts to a WW2 hidden-role game, a camera table for any real board game, voice and video, a chat for the players and a separate one for the people watching, and leaderboards that keep score over weeks and months.
+**Game rooms for friends: a host opens a room, some people play, and everyone else pulls up a chair and watches.** It runs in the browser, with thirty-two games, from chess and Hearts to a WW2 hidden-role game, a camera table for any real board game, voice and video, a chat for the players and a separate one for the people watching, and leaderboards that keep score over weeks and months.
 
 Most online games give you a match against a stranger. Playhall is closer to a games night: a room that stays open, people drifting in, a queue for the next game, and a running argument in the corner about who should have played d4. The host decides who plays, who waits and what the people watching may say, and the scores carry on from one evening to the next.
 
@@ -15,7 +15,7 @@ Most online games give you a match against a stranger. Playhall is closer to a g
 | | |
 |---|---|
 | **Rooms with roles** | A host, players in seats, and everyone else watching; a queue for seats; who plays the next game |
-| **Thirty-one games, and any board game** | Board games, card games with play chips, word and deduction games and a hidden-role game, for one to eleven players, all drawn from one set of boards, pieces, cards, chips and dice. The camera table plays any real board game over a camera |
+| **Thirty-two games, and any board game** | Board games, card games with play chips, word and deduction games, a toy battle and a hidden-role game, for one to eleven players, all drawn from one set of boards, pieces, cards, chips and dice. The camera table plays any real board game over a camera |
 | **Computer players** | Bots for every game but the camera table, so two people can fill a five-seat Ship2Shore table or one can practise Four in a Row; AI players in Ship2Shore, Hold'em, Manor Mystery, Clue Words, What Am I? and Fill the Blank, run by a language model on the admin's own server; they play from their own seat's view and never count for the leaderboards |
 | **Screen sharing** | New: the host can share a window or browser tab with the table from their browser. Not yet tried with a real screen |
 | **Two conversations** | The table, which everyone reads, and the gallery, the watchers' own chat that players can't read during a game |
@@ -101,6 +101,8 @@ The five ships are drawn for Playhall: a carrier with its flight deck, a battles
 **Spades** is the partnership game for four: partners sit across, everyone bids the tricks they'll take (or nil, none at all), spades are always trumps, and the first pair to 500 wins; take too many extra tricks and the bags cost you 100.
 
 **Thirty-One** is for two to eight: three cards each, collect the highest total in one suit, knock when you're ahead, and the lowest hand loses one of three lives.
+
+**Carpet Command** (working name) is a two-player toy-soldier battle with fog of war. It is the newest game, in an early first version.
 
 **Gin Rummy** is for two: runs and sets are arranged for you, knock when your deadwood is 10 or less, and go gin for a bonus.
 

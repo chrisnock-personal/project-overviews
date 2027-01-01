@@ -111,6 +111,8 @@ A transfer or consultation is several records linked together. Those links can b
 
 ## Getting records in
 
+Ready-made presets collect from Zoom Phone, Zoom Meetings, Microsoft Teams and Genesys Cloud with account details only, no field mapping.
+
 Everything arrives through the same gate. Each record is checked against the standard before it is stored, so the store only ever holds conforming data, and records are keyed by call ID, so sending one again updates it instead of creating a duplicate. In this run, 5,000 generated records were validated and stored in about 2.6 seconds.
 
 **Push.** Other systems post one record or a batch of up to 1,000 to the ingest API, using a shared key or a personal API key. The dashboard has the same thing as a paste box for testing.
@@ -193,6 +195,8 @@ The repository's disaster recovery guide has the step-by-step procedures, and th
 ## Running it
 
 **Alerts.** A scheduled check watches backups, archiving, off-host copies and every remote source, and posts to a webhook when something becomes unhealthy, again every six hours if it stays that way, and once when it recovers. Slack and Discord incoming webhooks work directly. In this run Belfast's wrong key raised an alert within a minute, and correcting the key produced a recovery message at the next check.
+
+**Call alerts, reports and retention.** Admins can set alert rules for poor call quality, missed calls and sources that have gone quiet, send a weekly summary by email (totals only, no caller numbers), and purge call records past a chosen age, by hand after a preview or each night.
 
 **HTTPS.** The dashboard is HTTPS-only from the first start, with a generated self-signed certificate. A real certificate can be uploaded from the dashboard: it is checked against its key, loaded by nginx without a restart, and rolled back if nginx rejects it. The panel warns as expiry approaches.
 

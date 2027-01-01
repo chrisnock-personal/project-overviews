@@ -98,9 +98,9 @@ VMs on libvirt's user-mode (passt) networking have no host device to shape. For 
 
 Every command takes several targets at once (`wanshape apply web api worker --profile 3g`). wanshape checks and plans all of them before it changes anything, so a typo in the third name doesn't leave the first two shaped, and if one fails part-way the others are undone too, unless you ask it to keep them. `--duration 10m` sets a timer that clears the shaping by itself, so a forgotten test doesn't leave a machine on a simulated satellite link overnight.
 
-Three newer commands are on the main branch (not yet in a PyPI release). `wanshape play` runs a timeline of profiles against one container, for example two minutes of `office` then thirty seconds of `bad-wifi`, and clears the shaping when it ends or is stopped. `wanshape measure` sends test packets to `wanshape echo` on the far side and compares the delay and loss it sees with a chosen profile. `wanshape run web --profile 3g -- pytest tests/` applies a profile, runs your command, clears the shaping even if it fails, and exits with its status.
+Version 0.6.0 added three commands. `wanshape play` runs a timeline of profiles against one container, for example two minutes of `office` then thirty seconds of `bad-wifi`, and clears the shaping when it ends or is stopped. `wanshape measure` sends test packets to `wanshape echo` on the far side and compares the delay and loss it sees with a chosen profile. `wanshape run web --profile 3g -- pytest tests/` applies a profile, runs your command, clears the shaping even if it fails, and exits with its status.
 
-Also on the main branch, `wanshape view scenario.toml -o scenario.html` turns a scenario file into one self-contained web page you can open or share: a timeline with the gaps marked, each step's shaping, and a plain warning for steps that overlap or name an unknown profile. It is view only; to change the scenario, edit the file and run it again.
+There is also a scenario page: `wanshape view scenario.toml -o scenario.html` turns a scenario file into one self-contained web page you can open or share: a timeline with the gaps marked, each step's shaping, and a plain warning for steps that overlap or name an unknown profile. Add `--edit` and the page becomes an editor: change the steps, pick profiles and save a scenario file that `wanshape play` accepts, with the same checks running as you type.
 
 Containers can keep their shaping across restarts: apply with `--persist` and run `wanshape follow` (for example as a small background service), and a restarted or recreated container gets the same settings back, but only if it still runs the same image. `wanshape status --watch` shows live packet and drop counters during a test, and `status --json` gives scripts and CI one stable document to check.
 
@@ -125,7 +125,7 @@ Install it from PyPI with `pipx install wanshape` (or run it from a clone). It n
 An early but working tool, built in November 2026 and used on real calls.
 
 - **Tests:** over 320 unit tests, plus end-to-end tests that measure real round trips with and without shaping: rootless Podman containers (bridge, pasta, user-namespace variants, pods), rootful Docker containers, host ports in a private network namespace, a KVM virtual machine, and the live CallRaven calls above. GitHub Actions runs all of them on every change; they also pass on Fedora and under WSL2, where VM mode was run on real libvirt VMs (tap and macvtap, VM to VM, a restart, the time limit).
-- **Released:** version 0.5.0 is on [PyPI](https://pypi.org/project/wanshape/), published by GitHub Actions straight from a version tag, with no stored password or token.
+- **Released:** version 0.6.0 is on [PyPI](https://pypi.org/project/wanshape/), published by GitHub Actions straight from a version tag, with no stored password or token.
 - **For AI agents:** the repo includes a skill that teaches a coding agent to run a test safely: dry run, time limit, check, clear.
 
 Source and documentation: [github.com/chrisnock-personal/wanshape](https://github.com/chrisnock-personal/wanshape).

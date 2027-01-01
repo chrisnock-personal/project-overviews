@@ -56,6 +56,8 @@ FleetWright also checks whether something else on the host installs updates by i
 
 ## Runs: batches, canaries and live output
 
+Each host checks its free disk space before installing. A group can also have a health check address, which each patched host must pass before it counts as done and the next batch starts.
+
 Every install, reboot or scan that touches hosts is a run, split into one task per host. A run can go in batches: a fixed number or a percentage of hosts at a time, with one host on its own first as a canary. FleetWright starts the next batch only when the current one has finished, stops the run when too many hosts have failed, and starts no new host after a maintenance window closes. A run can be paused after the current batch, aborted, or re-run for just the hosts that failed.
 
 Output streams into the browser as it happens, whether the host is reached over SSH or through its agent. This run applied the "Security nightly" policy to both test hosts, Fedora first as the canary:
@@ -81,6 +83,8 @@ A **booked install** runs once, in the window you choose: hosts ticked on the Ho
 ![The booking form with both test hosts picked, security updates chosen, a two-hour window, one host at a time and reboot if needed](images/10-book.png)
 
 ## Notifications
+
+A **compliance report** lists every host as patched, due, held, overdue or unknown, with CSV export. An optional notification says when a host has needed a reboot for several days.
 
 Without notifications, a policy run that fails at 2 a.m. goes unnoticed until someone opens the dashboard. FleetWright can send a message by email, to a webhook or to [ntfy](https://ntfy.sh) (push notifications on a phone) when:
 
