@@ -44,6 +44,8 @@ The newest addition, **Path MTU Check**, finds the largest packet that reaches a
 
 Most checks people need have been written before. The built-in catalog holds about 150 scripts and 25 flows, deployed with one click: HTTP, DNS, TLS and port checks; disk, memory, load, services and security baselines on Linux and Windows hosts; PostgreSQL, MySQL, SQL Server and MongoDB; Docker, Podman, Kubernetes and Proxmox; Kafka, Prometheus, Elasticsearch; Vault, Consul and Nomad; Azure, AWS, GCP, DigitalOcean and Hetzner monitoring; Jenkins, Terraform Cloud and Ansible AWX; mail and DNS servers; phone-system tests through CallRaven, and a check that a phone system's SIP over TLS certificate is valid and not close to running out. Almost all of it only looks; the few scripts that change things on purpose (clean-ups, backups, certificate renewal) are tagged as such and come with dry-run defaults and safety limits.
 
+Newer additions include **PBX Config Check**, for Asterisk and FreeSWITCH configuration.
+
 ![The built-in catalog](images/03-catalog.png)
 
 Catalog checks are tested against real systems when they're added, and running this overview's demo against public sites still found three that needed fixing: the TLS chain check failed every site under OpenSSL 3 and didn't check the host name, and the Python HTTP checks were refused by sites that block Python's default User-Agent. All three are fixed, and the website checks now report their measurements to Telemetry.
@@ -199,6 +201,8 @@ The optional public **status page** shows the state of services, each a group of
 AI is optional, and works with Claude or a model you run yourself (Ollama and the like), so results never have to leave your network. It explains a failed step from its output and telemetry, explains a passing one, looks across an automation's recent failures for a pattern, drafts or edits scripts, suggests checks for a host from what it runs, summarises telemetry and logs, writes incident summaries for alerts, and answers questions about Alfoir from its own guide. Answers are short: a verdict and a few bullets.
 
 The **Co-pilot**, a chat panel on every page, answers questions about your own runs, targets, alarms and incidents. It reads them through the same permissions as the person asking, at most five reads per question, and each answer lists what it read. For an incident, it can write a brief and propose one fix, chosen only from the fixes allowed for that target, for an editor to approve, swap or reject. **AI memory** keeps short notes it can recall: your own, or shared ones about a target or automation. Admins can switch AI off, keep small local models away from the features they can't handle, and set a monthly token budget for Claude.
+
+Tell the Co-pilot to remember something and it saves a short note about you, with Undo. Notes the AI proposes can be saved or dismissed, and an edit that matches another note stops so the two can be merged.
 
 ![A failure explained by a local model](images/20-ai-explain.png)
 

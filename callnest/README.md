@@ -29,6 +29,8 @@ Everything on this page comes from a real run. The company is fictional and the 
 
 ## Capture from whatever you have
 
+It also accepts the two-leg streams of Cisco's built-in-bridge recording as one session with two parties. This has not yet been tried against a real Cisco system.
+
 **Live, over SIPREC.** CallNest is a Session Recording Server: point a session border controller, or any SIPREC client, at it and calls appear in the list the moment they start. **Plain SIP** works too, so any PBX can dial CallNest into a call as an ordinary party, for a conference, a dictation line or a monitoring leg. It answers, listens and records. On both, the recorder writes each stream's packets to disk as they arrive and, at the end of the call, measures every stream: packets, loss, jitter and gaps. Each packet is placed by its RTP timestamp, so lost audio stays as silence in the right place and the two sides stay aligned. If the recorder restarts mid-call, the session is closed at the last packet captured and still uploaded, with a note saying so.
 
 ![A recording in progress: status Recording now, already linked to its call record by a SIP header](images/02-live-recording.png)
@@ -184,6 +186,8 @@ The same records answer the question every recorder has to answer: **was everyth
 *Four calls that should have been recorded and weren't, and one recording that stopped after 40 seconds of a 5 minute 43 second call. A sixth was acknowledged with a reason, and a call marked "do not record" was correctly left alone.*
 
 Missed recordings can also be grouped by person, extension or phone system, and a tile counts those still open from the last 7 days.
+
+CallNest can also warn when no recordings have arrived for a set time, and when free space in the recording store runs low.
 
 Reading is built for either side being offline. The read position only moves after a successful read, and a regular re-read of recent history catches records that arrive late.
 
